@@ -1,3 +1,4 @@
-# Kişisel Excel ve eski veri dosyalarını dışarıda tut
+# Kişisel Excel, eski veri ve sunucu kodlarını (şifre/isim içerir) dışarıda tut
 *.xlsx
 data.json
+Code.gs

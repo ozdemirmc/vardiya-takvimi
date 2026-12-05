@@ -1771,6 +1771,346 @@
       line-height: 1.45;
     }
 
+    /* Lock Screen (Ekip Giriş Kodu) */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: var(--tt-gradient-dark);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-screen.open {
+      display: flex;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .lock-head {
+      background: var(--tt-gradient-hero);
+      color: #FFFFFF;
+      padding: 22px 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lock-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-error {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--tt-red-coral);
+      display: none;
+    }
+
+    .lock-error.show {
+      display: block;
+    }
+
+    /* Hamburger Slide-Out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 14, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 296px;
+      max-width: 86vw;
+      background: var(--bg-card-solid);
+      border-right: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      z-index: 95;
+      transform: translateX(-105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-profile {
+      background: var(--tt-gradient-hero);
+      color: #FFFFFF;
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .drawer-nav {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .drawer-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 6px 8px;
+    }
+
+    .hamburger-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Query Result & Notes Manager */
+    .query-result {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .query-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: "Oswald", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .query-status-day { background: var(--band-day-bg); border: 1px solid var(--band-day-border); color: var(--band-day-text); }
+    .query-status-night { background: var(--band-night-bg); border: 1px solid var(--band-night-border); color: var(--band-night-text); }
+    .query-status-sat { background: var(--sat-bg); border: 1px solid var(--sat-border); color: var(--sat-text); }
+    .query-status-off { background: var(--bg-card-solid); border: 1px dashed var(--border-strong); color: var(--text-muted); }
+
+    .notes-bulk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notes-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .notes-row-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .notes-row-date {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tt-red-primary);
+    }
+
+    [data-theme="dark"] .notes-row-date {
+      color: #FF7B72;
+    }
+
+    .notes-row-text {
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .profile-pick-btn {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .profile-pick-btn:hover {
+      border-color: var(--tt-red-primary);
+      background: var(--bg-hover);
+    }
+
+    .profile-pick-btn.active {
+      border: 2px solid var(--tt-red-primary);
+      background: var(--sat-bg);
+    }
+
+    .my-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1977,11 +2317,67 @@
   <!-- Full-Page TT Corporate Stepped Wave Background -->
   <canvas id="tt-wave-canvas" aria-hidden="true"></canvas>
 
+  <!-- Lock Screen (1-Time Team Access Code) -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-head">
+        <div class="brand-emblem" style="width:50px;height:50px;font-size:1.3rem;">TT</div>
+        <div class="brand-title" style="font-size:1.35rem;">Vardiya Takvimi</div>
+        <div style="font-size:0.78rem;opacity:0.86;">Ekip verilerine erişmek için ortak ekip kodunu girin</div>
+      </div>
+      <div class="lock-body">
+        <div class="form-group">
+          <label class="form-label" for="lockCodeInput">Ekip Giriş Kodu</label>
+          <input type="password" class="form-input" id="lockCodeInput" placeholder="Ekip kodunu girin..." autocomplete="off">
+        </div>
+        <div class="lock-error" id="lockError">Hatalı ekip kodu. Lütfen tekrar deneyin.</div>
+        <button type="button" class="btn btn-primary" id="btnUnlockTeam" style="width:100%;padding:10px;">Giriş Yap</button>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;">Kod bu cihazda hatırlanır, her seferinde sorulmaz.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Hamburger Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Ana Menü">
+    <div class="drawer-profile">
+      <div class="drawer-profile-top">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="drawer-avatar" id="drawerAvatar">TT</div>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="drawerProfileName">Profil Seçilmedi</div>
+            <div style="font-size:0.72rem;opacity:0.84;" id="drawerProfileTeam">Adınızı seçerek kişiselleştirin</div>
+          </div>
+        </div>
+        <button class="modal-close" type="button" id="btnCloseDrawer" aria-label="Menüyü Kapat">&times;</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <button type="button" class="btn btn-header btn-sm" id="btnDrawerProfile">👤 Profili Değiştir</button>
+        <span class="admin-badge" id="drawerAdminBadge" style="display:none;">🔑 ADMIN</span>
+      </div>
+    </div>
+    <nav class="drawer-nav">
+      <button type="button" class="drawer-item" id="navToday"><span class="drawer-item-left">📅 Bugüne Git</span></button>
+      <button type="button" class="drawer-item" id="navQuery"><span class="drawer-item-left">🔍 Tarih / Vardiya Sorgula</span></button>
+      <button type="button" class="drawer-item" id="navNotes"><span class="drawer-item-left">📝 Notlarım</span><span class="drawer-badge" id="drawerNotesCount">0</span></button>
+      <button type="button" class="drawer-item" id="navHolidays"><span class="drawer-item-left">★ Resmi &amp; Dini Tatiller</span></button>
+      <button type="button" class="drawer-item" id="navTheme"><span class="drawer-item-left" id="navThemeLabel">🌙 Koyu Mod</span></button>
+      <div class="drawer-divider"></div>
+      <button type="button" class="drawer-item" id="navTeams"><span class="drawer-item-left">👥 Ekip &amp; Personel Yönetimi</span><span class="drawer-badge" id="drawerTeamsLock">🔒 Admin</span></button>
+      <button type="button" class="drawer-item" id="navSync"><span class="drawer-item-left"><span class="sync-dot local" id="syncDot"></span> <span id="syncLabel">Ortak Bulut</span></span></button>
+      <button type="button" class="drawer-item" id="navAdmin"><span class="drawer-item-left" id="navAdminLabel">🔑 Admin Girişi</span></button>
+      <button type="button" class="drawer-item" id="btnInstallApp" style="display:none;"><span class="drawer-item-left">📲 Uygulamayı Telefona Yükle</span></button>
+      <div class="drawer-divider"></div>
+      <button type="button" class="drawer-item" id="navLogout" style="color:var(--tt-red-coral);"><span class="drawer-item-left">🚪 Ekip Kodundan Çık</span></button>
+    </nav>
+  </aside>
+
   <div class="app-shell">
     <!-- Corporate Header -->
     <header class="hero-header">
       <div class="hero-inner">
         <div class="brand-block">
+          <button class="hamburger-btn" id="btnMenu" type="button" aria-label="Menü">☰</button>
           <div class="brand-emblem">TT</div>
           <div>
             <div class="brand-title">Vardiya Takvimi</div>
@@ -1989,14 +2385,9 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="btn btn-header" id="btnInstallApp" type="button" style="display:none;background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.45);" title="Uygulamayı Yükle">📲<span class="hide-xs"> Yükle</span></button>
+          <button class="btn btn-header" id="btnQuery" type="button" title="Tarih / Vardiya Sorgula">🔍<span class="hide-xs"> Sorgula</span></button>
+          <button class="btn btn-header hide-xs" id="btnNotesTop" type="button" title="Notlarım">📝 Notlarım</button>
           <button class="btn btn-header" id="btnToday" type="button">Bugün</button>
-          <button class="btn btn-header" id="btnTeams" type="button">Ekip<span class="hide-xs"> Yönetimi</span></button>
-          <button class="btn btn-header" id="btnSync" type="button" title="Senkronizasyon & Yedek">
-            <span class="sync-dot local" id="syncDot"></span>
-            <span id="syncLabel" class="hide-xs">Yerel Mod</span>
-          </button>
-          <button class="btn btn-header" id="btnTheme" type="button" title="Tema Değiştir">🌙<span class="hide-xs"> Koyu Mod</span></button>
         </div>
       </div>
       <div class="hero-accent-bar"></div>
@@ -2088,6 +2479,103 @@
       <div class="modal-foot">
         <button class="btn btn-danger-ghost" type="button" id="btnResetConfig" style="margin-right:auto;">Varsayılanlara Sıfırla</button>
         <button class="btn btn-primary" type="button" data-close="teamsModal">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date / Shift Query Modal -->
+  <div class="modal-backdrop" id="queryModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>🔍 Tarih / Vardiya Sorgula</h3>
+        <button class="modal-close" type="button" data-close="queryModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="queryDateInput">Tarih Seç</label>
+            <input type="date" class="form-input" id="queryDateInput">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="queryPersonSelect">Kişi Seç</label>
+            <select class="form-select" id="queryPersonSelect"></select>
+          </div>
+        </div>
+        <div id="queryResultBox"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" id="btnQueryJumpMonth" style="margin-right:auto;">Takvimde Bu Aya Git</button>
+        <button class="btn btn-primary" type="button" data-close="queryModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Notes Manager Modal -->
+  <div class="modal-backdrop" id="notesModal">
+    <div class="modal" style="max-width:620px;">
+      <div class="modal-head">
+        <h3>📝 Notlarım</h3>
+        <button class="modal-close" type="button" data-close="notesModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-notes-tab="private">🔒 Özel Notlarım</button>
+          <button type="button" class="tab-btn" data-notes-tab="public">🌐 Ortak Notlar</button>
+        </div>
+        <div class="quick-add-bar" style="padding:8px 10px;">
+          <input type="search" class="form-input" id="notesSearchInput" placeholder="Notlarda ara...">
+        </div>
+        <div class="notes-bulk-bar" id="notesBulkBar" style="display:none;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="chkNotesSelectAll"> Tümünü Seç
+          </label>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnBulkDeleteNotes" disabled>Seçilenleri Sil (0)</button>
+        </div>
+        <div class="notes-list" id="notesListContainer"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.74rem;color:var(--text-muted);margin-right:auto;">Tarihe tıklayarak takvimde o güne gidebilirsiniz</span>
+        <button class="btn btn-primary" type="button" data-close="notesModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Picker Modal ("Ben Kimim?") -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-head">
+        <h3>👤 Profilini Seç</h3>
+        <button class="modal-close" type="button" data-close="profileModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">Adınızı seçtiğinizde <strong>Bugün</strong> kartı ve <strong>Tarih Sorgula</strong> ekranı otomatik olarak size göre kişiselleşir.</div>
+        <div id="profileListContainer"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" id="btnClearProfile" style="margin-right:auto;">Profili Kaldır</button>
+        <button class="btn btn-primary" type="button" data-close="profileModal">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>🔑 Admin Girişi</h3>
+        <button class="modal-close" type="button" data-close="adminModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">Ekip yönetimi, döngü ayarları ve ortak not silme işlemleri için sunucu doğrulamalı <strong>Admin PIN</strong> gereklidir.</div>
+        <div class="form-group">
+          <label class="form-label" for="adminPinInput">Admin PIN</label>
+          <input type="password" class="form-input" id="adminPinInput" placeholder="Admin PIN girin..." autocomplete="off">
+        </div>
+        <div class="lock-error" id="adminPinError">Hatalı Admin PIN.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close="adminModal">İptal</button>
+        <button class="btn btn-primary" type="button" id="btnVerifyAdminPin">Doğrula</button>
       </div>
     </div>
   </div>
@@ -2270,21 +2758,19 @@
     /* =====================================================================
        2. DEFAULT DATA (Extracted from Vardiya Takvimi.xlsx - Sheet 2)
        ===================================================================== */
+    /* Boş iskelet — gerçek isimler yalnızca Google E-Tablodan (Ekip Kodu ile) yüklenir */
     const DEFAULT_CONFIG = {
-      // Referans Pazartesi: 2026-01-26 (HFT 5)
-      // ABC: A=Gece, C=Gündüz(1)+Cmt Nöbeti, B=Gündüz(2)
-      // R1/R2: Grup1 (1a+1b)=R1 Gündüz, Grup2 (2a+2b)=R2 Akşam, Cmt Nöbeti=1a (Mehmet, Safa)
       anchorMonday: '2026-01-26',
       abcTeams: [
-        { id: 'A', label: 'A Ekibi', members: ['NEJLA YILDIZ', 'ZAFER UYAR'] },
-        { id: 'B', label: 'B Ekibi', members: ['ORHAN KALINTAŞ', 'NUMAN DİL'] },
-        { id: 'C', label: 'C Ekibi', members: ['SELİN DEMİRCİ', 'MUHAMMET CİHAT ÖZDEMİR'] }
+        { id: 'A', label: 'A Ekibi', members: [] },
+        { id: 'B', label: 'B Ekibi', members: [] },
+        { id: 'C', label: 'C Ekibi', members: [] }
       ],
       rSubgroups: [
-        { id: '1a', group: 1, label: 'Grup 1a (Cmt 1. Hafta)', members: ['MEHMET NAKIŞ', 'SAFA KAYA GÜLER'] },
-        { id: '2a', group: 2, label: 'Grup 2a (Cmt 2. Hafta)', members: ['AYŞENUR KARAKAŞ', 'EFE SEZGİN'] },
-        { id: '1b', group: 1, label: 'Grup 1b (Cmt 3. Hafta)', members: ['HANDE KAYA', 'ABDURRAHMAN SARIMERMER'] },
-        { id: '2b', group: 2, label: 'Grup 2b (Cmt 4. Hafta)', members: ['OĞUZHAN ARSLAN'] }
+        { id: '1a', group: 1, label: 'Grup 1a (Cmt 1. Hafta)', members: [] },
+        { id: '2a', group: 2, label: 'Grup 2a (Cmt 2. Hafta)', members: [] },
+        { id: '1b', group: 1, label: 'Grup 1b (Cmt 3. Hafta)', members: [] },
+        { id: '2b', group: 2, label: 'Grup 2b (Cmt 4. Hafta)', members: [] }
       ],
       pool: []
     };
@@ -2397,10 +2883,13 @@
     const DAYS_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
     const DAYS_SHORT_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
-    const STORAGE_KEY = 'tt_vardiya_state_v3';
+    const STORAGE_KEY = 'tt_vardiya_state_v4';
     const PRIVATE_NOTES_KEY = 'tt_vardiya_private_notes_v1';
     const THEME_KEY = 'tt_vardiya_theme_v2';
     const GAS_URL_KEY = 'tt_vardiya_gas_url_v2';
+    const TEAM_CODE_KEY = 'tt_vardiya_team_code_v1';
+    const ADMIN_PIN_KEY = 'tt_vardiya_admin_pin_v1';
+    const PROFILE_KEY = 'tt_vardiya_my_profile_v1';
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxCVdqf4GYIv6hZAKPrR_a-UiLGtLBoHgV74KEXvHHWE6fvvys3UgzAjwyyn5HW9-wM-A/exec';
 
     /* =====================================================================
@@ -2417,7 +2906,15 @@
       selectedPeople: new Set(),
       activeTeamTab: 'board',
       directorySearch: '',
+      activeNotesTab: 'private',
+      notesSearch: '',
+      selectedNoteDates: new Set(),
       editingIso: null,
+      myProfile: localStorage.getItem(PROFILE_KEY) || '',
+      teamCode: localStorage.getItem(TEAM_CODE_KEY) || '',
+      adminPin: localStorage.getItem(ADMIN_PIN_KEY) || '',
+      isAdmin: !!localStorage.getItem(ADMIN_PIN_KEY),
+      pendingAdminAction: null,
       isGasNative: typeof google !== 'undefined' && !!(google.script && google.script.run),
       gasUrl: localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL
     };
@@ -2637,6 +3134,57 @@
       renderTodayStrip();
       renderCalendar();
       updateSyncIndicator();
+      updateDrawerUi();
+    }
+
+    function getPersonShiftOnDate(personName, iso) {
+      const day = getEffectiveDay(iso);
+      const monUtc = getMondayUtc(parseIsoUtc(iso));
+      const satD = new Date(monUtc + 5 * 86400000);
+      const satIso = toIsoDate(satD.getUTCFullYear(), satD.getUTCMonth(), satD.getUTCDate());
+      const satDay = getEffectiveDay(satIso);
+      const monD = new Date(monUtc);
+      const monIso = toIsoDate(monD.getUTCFullYear(), monD.getUTCMonth(), monD.getUTCDate());
+      const monDay = getEffectiveDay(monIso);
+
+      let unit = '';
+      let teamLabel = '';
+      state.config.abcTeams.forEach(t => {
+        if (t.members.includes(personName)) { unit = 'ABC'; teamLabel = `Paket Basım · ${t.label}`; }
+      });
+      state.config.rSubgroups.forEach(sg => {
+        if (sg.members.includes(personName)) { unit = 'R'; teamLabel = `Kontrol Takip · R${sg.id} (Grup ${sg.group})`; }
+      });
+
+      const satDutyMe = (unit === 'ABC' && textHasPerson(satDay.abcDay, personName)) || (unit === 'R' && textHasPerson(satDay.r1, personName));
+
+      if (day.isSunday) {
+        return { status: 'off', badge: 'Pazar Tatili', cls: 'query-status-off', unit, teamLabel, partner: '', satDutyMe, satIso };
+      }
+      if (day.isSaturday) {
+        if (satDutyMe) {
+          const partner = unit === 'ABC' ? `Kontrol Takip (R${satDay.satSubId}): ${satDay.r1}` : `Paket Basım (ABC): ${satDay.abcDay}`;
+          return { status: 'sat', badge: 'Cumartesi Nöbetçisin', cls: 'query-status-sat', unit, teamLabel, partner, satDutyMe: true, satIso };
+        }
+        return { status: 'off', badge: 'Cumartesi İzinlisin', cls: 'query-status-off', unit, teamLabel, partner: '', satDutyMe: false, satIso };
+      }
+
+      const onDay = textHasPerson(monDay.abcDay, personName) || textHasPerson(monDay.r1, personName);
+      const onNight = textHasPerson(monDay.abcNight, personName) || textHasPerson(monDay.r2, personName);
+
+      if (onDay) {
+        const partner = unit === 'ABC'
+          ? `Kontrol Takip (${monDay.rDayGroupLabel} Gündüz): ${monDay.r1}`
+          : `Paket Basım (ABC Gündüz): ${monDay.abcDay}`;
+        return { status: 'day', badge: '☀ Gündüz Vardiyası', cls: 'query-status-day', unit, teamLabel, partner, satDutyMe, satIso };
+      }
+      if (onNight) {
+        const partner = unit === 'ABC'
+          ? `Kontrol Takip (${monDay.rNightGroupLabel} Gece): ${monDay.r2}`
+          : `Paket Basım (ABC Gece): ${monDay.abcNight}`;
+        return { status: 'night', badge: '☾ Gece Vardiyası', cls: 'query-status-night', unit, teamLabel, partner, satDutyMe, satIso };
+      }
+      return { status: 'off', badge: 'Vardiya Dışı / Havuz', cls: 'query-status-off', unit, teamLabel: 'Havuz', partner: '', satDutyMe: false, satIso };
     }
 
     function renderTodayStrip() {
@@ -2658,9 +3206,17 @@
           : `<div class="kpi-value" style="font-size:1rem;">☀ ${day.rDayGroupLabel} Gündüz: ${escapeHtml(day.r1)}</div><div class="kpi-meta"><span style="padding:2px 7px;border-radius:5px;background:#162447;color:#FFFFFF;font-weight:600;">☾ ${day.rNightGroupLabel} Gece: ${escapeHtml(day.r2)}</span></div>`;
 
       const todayHoliday = getOfficialHoliday(todayIso);
-      const todayStatusHtml = todayHoliday
-        ? `<span style="color:${todayHoliday.type === 'full' ? 'var(--hol-accent)' : 'var(--half-accent)'};font-weight:700;">${todayHoliday.type === 'full' ? '★' : '◐'} ${escapeHtml(todayHoliday.name)}</span>`
-        : (day.note ? `<span style="font-weight:600;">● ${escapeHtml(day.note)}</span>` : 'Aktif vardiya günü');
+      let myPill = '';
+      if (state.myProfile) {
+        const myInfo = getPersonShiftOnDate(state.myProfile, todayIso);
+        myPill = `<span class="my-status-pill ${myInfo.cls}">👤 ${escapeHtml(state.myProfile.split(' ')[0])}: ${myInfo.badge}</span>`;
+      }
+      const todayStatusHtml = [
+        myPill,
+        todayHoliday ? `<span style="color:${todayHoliday.type === 'full' ? 'var(--hol-accent)' : 'var(--half-accent)'};font-weight:700;">${todayHoliday.type === 'full' ? '★' : '◐'} ${escapeHtml(todayHoliday.name)}</span>` : '',
+        (!todayHoliday && !myPill && day.note) ? `<span style="font-weight:600;">● ${escapeHtml(day.note)}</span>` : '',
+        (!todayHoliday && !myPill && !day.note) ? 'Aktif vardiya günü' : ''
+      ].filter(Boolean).join(' ');
 
       document.getElementById('todayStrip').innerHTML = `
         <div class="card kpi-card">
@@ -2966,20 +3522,33 @@
       if (!iso) return;
       const pubNote = document.getElementById('editDayNote').value.trim();
       const privNote = document.getElementById('editPrivateNote').value.trim();
+      const prevPub = state.notes[iso] || '';
+      const pubChanged = pubNote !== prevPub;
 
-      const pubChanged = (pubNote !== (state.notes[iso] || ''));
-      if (pubNote) state.notes[iso] = pubNote;
-      else delete state.notes[iso];
+      if (pubChanged && !pubNote && prevPub && !state.isAdmin) {
+        showToast('Ortak notu silmek için Admin girişi gerekir');
+        return;
+      }
 
       if (privNote) state.privateNotes[iso] = privNote;
       else delete state.privateNotes[iso];
       localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
 
       if (pubChanged) {
-        persistState('Notlar kaydedildi');
+        if (pubNote) state.notes[iso] = pubNote;
+        else delete state.notes[iso];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
+        postToCloud({
+          op: 'upsertNote',
+          iso,
+          text: pubNote,
+          teamCode: state.teamCode,
+          adminPin: state.adminPin
+        }, pubNote ? 'Ortak not kaydedildi' : 'Ortak not silindi');
       } else {
         showToast(privNote ? 'Özel not bu cihaza kaydedildi' : 'Özel not temizlendi');
       }
+
       closeModal('dayModal');
       renderAll();
     }
@@ -2988,13 +3557,299 @@
       const iso = state.editingIso;
       if (!iso) return;
       const hadPub = !!state.notes[iso];
-      delete state.notes[iso];
       delete state.privateNotes[iso];
       localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
-      if (hadPub) persistState('Notlar temizlendi');
-      else showToast('Özel not silindi');
+
+      if (hadPub) {
+        if (!state.isAdmin) {
+          showToast('Özel not silindi (Ortak notu sadece Admin silebilir)');
+          closeModal('dayModal');
+          renderAll();
+          return;
+        }
+        delete state.notes[iso];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
+        postToCloud({
+          op: 'upsertNote',
+          iso,
+          text: '',
+          teamCode: state.teamCode,
+          adminPin: state.adminPin
+        }, 'Notlar silindi');
+      } else {
+        showToast('Özel not silindi');
+      }
+
       closeModal('dayModal');
       renderAll();
+    }
+
+    /* =====================================================================
+       7a. QUERY, NOTES MANAGER, PROFILE & ADMIN MODALS
+       ===================================================================== */
+    function getAllActivePeopleList() {
+      const list = [];
+      state.config.abcTeams.forEach(t => t.members.forEach(m => list.push({ name: m, sub: `ABC · ${t.label}` })));
+      state.config.rSubgroups.forEach(sg => sg.members.forEach(m => list.push({ name: m, sub: `Kontrol Takip · R${sg.id}` })));
+      return list;
+    }
+
+    function openQueryModal() {
+      const people = getAllActivePeopleList();
+      const sel = document.getElementById('queryPersonSelect');
+      sel.innerHTML = people.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.sub)})</option>`).join('');
+      if (state.myProfile && people.some(p => p.name === state.myProfile)) {
+        sel.value = state.myProfile;
+      }
+      const dateInp = document.getElementById('queryDateInput');
+      if (!dateInp.value) dateInp.value = getTodayIso();
+      renderQueryResult();
+      openModal('queryModal');
+    }
+
+    function renderQueryResult() {
+      const iso = document.getElementById('queryDateInput').value;
+      const person = document.getElementById('queryPersonSelect').value;
+      const box = document.getElementById('queryResultBox');
+      if (!iso || !person) {
+        box.innerHTML = '<div class="roster-hint">Lütfen tarih ve kişi seçin.</div>';
+        return;
+      }
+      const [y, m, d] = iso.split('-').map(Number);
+      const day = getEffectiveDay(iso);
+      const hol = getOfficialHoliday(iso);
+      const info = getPersonShiftOnDate(person, iso);
+      const [sy, sm, sd] = info.satIso.split('-').map(Number);
+
+      box.innerHTML = `
+        <div class="query-result">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.92rem;">${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[day.dow]}</strong>
+            <span class="week-badge">HFT ${day.weekNum}</span>
+          </div>
+          ${hol ? `<div style="font-size:0.8rem;font-weight:700;color:var(--hol-accent);">★ ${escapeHtml(hol.name)}</div>` : ''}
+          <div>
+            <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">${escapeHtml(person)} · ${escapeHtml(info.teamLabel)}</div>
+            <span class="query-status-badge ${info.cls}">${info.badge}</span>
+          </div>
+          ${info.partner ? `<div style="font-size:0.8rem;"><strong>Aynı vardiyada denk geldiğin ekip:</strong><br>${escapeHtml(info.partner)}</div>` : ''}
+          <div style="font-size:0.78rem;color:var(--text-secondary);border-top:1px solid var(--border-color);padding-top:8px;">
+            <strong>O haftanın Cumartesisi (${sd} ${MONTHS_TR[sm - 1]}):</strong> ${info.satDutyMe ? '<span style="color:var(--tt-red-primary);font-weight:700;">Nöbetçisin</span>' : 'İzinlisin'}
+          </div>
+        </div>
+      `;
+    }
+
+    function openNotesModal(tab) {
+      if (tab) state.activeNotesTab = tab;
+      state.selectedNoteDates.clear();
+      renderNotesModal();
+      openModal('notesModal');
+    }
+
+    function renderNotesModal() {
+      document.querySelectorAll('[data-notes-tab]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-notes-tab') === state.activeNotesTab);
+      });
+      const isPrivate = state.activeNotesTab === 'private';
+      const source = isPrivate ? state.privateNotes : state.notes;
+      const q = (state.notesSearch || '').trim().toLocaleLowerCase('tr-TR');
+
+      const entries = Object.keys(source || {})
+        .filter(k => source[k] && String(source[k]).trim())
+        .sort()
+        .map(iso => ({ iso, text: source[iso] }))
+        .filter(item => !q || item.text.toLocaleLowerCase('tr-TR').includes(q) || item.iso.includes(q));
+
+      const bulkBar = document.getElementById('notesBulkBar');
+      const canBulkDelete = isPrivate || state.isAdmin;
+      bulkBar.style.display = (entries.length > 0 && canBulkDelete) ? 'flex' : 'none';
+
+      const chkAll = document.getElementById('chkNotesSelectAll');
+      chkAll.checked = entries.length > 0 && entries.every(e => state.selectedNoteDates.has(e.iso));
+
+      const delBtn = document.getElementById('btnBulkDeleteNotes');
+      delBtn.textContent = `Seçilenleri Sil (${state.selectedNoteDates.size})`;
+      delBtn.disabled = state.selectedNoteDates.size === 0;
+
+      const listEl = document.getElementById('notesListContainer');
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="roster-hint" style="padding:18px;text-align:center;">${isPrivate ? 'Henüz özel not eklemediniz.' : 'Henüz ortak not eklenmemiş.'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(item => {
+        const [y, m, d] = item.iso.split('-').map(Number);
+        const dow = new Date(parseIsoUtc(item.iso)).getUTCDay();
+        const checked = state.selectedNoteDates.has(item.iso) ? 'checked' : '';
+        return `
+          <div class="notes-row">
+            ${canBulkDelete ? `<input type="checkbox" data-note-chk="${item.iso}" ${checked}>` : ''}
+            <div class="notes-row-body" data-note-jump="${item.iso}">
+              <div class="notes-row-date">${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[dow]}</div>
+              <div class="notes-row-text">${escapeHtml(item.text)}</div>
+            </div>
+            <button type="button" class="icon-mini-btn" title="Düzenle" data-note-edit="${item.iso}">✎</button>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-note-chk]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const iso = chk.getAttribute('data-note-chk');
+          if (chk.checked) state.selectedNoteDates.add(iso);
+          else state.selectedNoteDates.delete(iso);
+          renderNotesModal();
+        });
+      });
+
+      listEl.querySelectorAll('[data-note-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          const [y, m] = el.getAttribute('data-note-jump').split('-').map(Number);
+          state.viewYear = y;
+          state.viewMonth = m - 1;
+          closeModal('notesModal');
+          renderCalendar();
+        });
+      });
+
+      listEl.querySelectorAll('[data-note-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const iso = btn.getAttribute('data-note-edit');
+          closeModal('notesModal');
+          openDayModal(iso);
+        });
+      });
+    }
+
+    function deleteSelectedNotes() {
+      const dates = Array.from(state.selectedNoteDates);
+      if (!dates.length) return;
+      if (!confirm(`Seçili ${dates.length} not silinsin mi?`)) return;
+
+      if (state.activeNotesTab === 'private') {
+        dates.forEach(iso => delete state.privateNotes[iso]);
+        localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
+        showToast(`${dates.length} özel not silindi`);
+      } else {
+        if (!state.isAdmin) {
+          showToast('Ortak notları silmek için Admin girişi gerekir');
+          return;
+        }
+        dates.forEach(iso => delete state.notes[iso]);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
+        postToCloud({
+          op: 'deleteNotes',
+          dates,
+          teamCode: state.teamCode,
+          adminPin: state.adminPin
+        }, `${dates.length} ortak not silindi`);
+      }
+      state.selectedNoteDates.clear();
+      renderNotesModal();
+      renderAll();
+    }
+
+    function openProfileModal() {
+      const people = getAllActivePeopleList();
+      const box = document.getElementById('profileListContainer');
+      box.innerHTML = `<div class="profile-grid">${people.map(p => `
+        <button type="button" class="profile-pick-btn ${state.myProfile === p.name ? 'active' : ''}" data-pick-profile="${escapeHtml(p.name)}">
+          <span>${escapeHtml(p.name)}</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(p.sub)}</span>
+        </button>
+      `).join('')}</div>`;
+
+      box.querySelectorAll('[data-pick-profile]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.myProfile = btn.getAttribute('data-pick-profile');
+          localStorage.setItem(PROFILE_KEY, state.myProfile);
+          showToast(`Profil: ${state.myProfile}`);
+          closeModal('profileModal');
+          renderAll();
+        });
+      });
+      openModal('profileModal');
+    }
+
+    function requireAdmin(callback) {
+      if (state.isAdmin && state.adminPin) {
+        callback();
+        return;
+      }
+      state.pendingAdminAction = callback;
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminPinError').classList.remove('show');
+      openModal('adminModal');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 80);
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const errEl = document.getElementById('adminPinError');
+      if (!pin) return;
+
+      const sep = state.gasUrl.includes('?') ? '&' : '?';
+      fetch(`${state.gasUrl}${sep}action=verifyAdmin&code=${encodeURIComponent(state.teamCode)}&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.status === 'ok' && res.isAdmin) {
+            state.adminPin = pin;
+            state.isAdmin = true;
+            localStorage.setItem(ADMIN_PIN_KEY, pin);
+            errEl.classList.remove('show');
+            closeModal('adminModal');
+            updateDrawerUi();
+            showToast('Admin modu açıldı');
+            if (typeof state.pendingAdminAction === 'function') {
+              const fn = state.pendingAdminAction;
+              state.pendingAdminAction = null;
+              fn();
+            }
+          } else {
+            errEl.classList.add('show');
+          }
+        })
+        .catch(() => {
+          errEl.textContent = 'Sunucuya bağlanılamadı.';
+          errEl.classList.add('show');
+        });
+    }
+
+    function openDrawer() {
+      updateDrawerUi();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('navDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('navDrawer').classList.remove('open');
+    }
+
+    function updateDrawerUi() {
+      const nameEl = document.getElementById('drawerProfileName');
+      const teamEl = document.getElementById('drawerProfileTeam');
+      const avEl = document.getElementById('drawerAvatar');
+      if (state.myProfile) {
+        nameEl.textContent = state.myProfile;
+        const parts = state.myProfile.trim().split(/\s+/);
+        avEl.textContent = parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : state.myProfile.slice(0, 2).toUpperCase();
+        const info = getPersonShiftOnDate(state.myProfile, getTodayIso());
+        teamEl.textContent = info.teamLabel || 'Aktif Personel';
+      } else {
+        nameEl.textContent = 'Profil Seçilmedi';
+        teamEl.textContent = 'Adınızı seçerek kişiselleştirin';
+        avEl.textContent = 'TT';
+      }
+
+      const privCount = Object.keys(state.privateNotes || {}).filter(k => state.privateNotes[k]).length;
+      const pubCount = Object.keys(state.notes || {}).filter(k => state.notes[k]).length;
+      document.getElementById('drawerNotesCount').textContent = privCount + pubCount;
+
+      document.getElementById('drawerAdminBadge').style.display = state.isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('drawerTeamsLock').textContent = state.isAdmin ? 'Açık' : '🔒 Admin';
+      document.getElementById('navAdminLabel').textContent = state.isAdmin ? '🔓 Admin Çıkışı Yap' : '🔑 Admin Girişi';
     }
 
     /* =====================================================================
@@ -3473,47 +4328,92 @@
       }
     }
 
+    function postToCloud(bodyObj, toastMsg) {
+      if (!state.gasUrl) {
+        if (toastMsg) showToast(toastMsg);
+        return;
+      }
+      fetch(state.gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(bodyObj)
+      })
+        .then(() => {
+          if (toastMsg) showToast(toastMsg);
+          setTimeout(() => pullFromCloud(true), 1500);
+        })
+        .catch(() => showToast('Bağlantı hatası (Yerel kaydedildi)'));
+    }
+
     function persistState(toastMsg) {
       const payload = getPayload();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-
-      if (state.isGasNative) {
-        google.script.run
-          .withSuccessHandler(() => showToast(toastMsg ? `${toastMsg} (Buluta kaydedildi)` : 'Buluta kaydedildi'))
-          .withFailureHandler(err => showToast(`Yerel kaydedildi, bulut hatası: ${err.message || err}`))
-          .saveAppState(payload);
-      } else if (state.gasUrl) {
-        fetch(state.gasUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        })
-          .then(() => showToast(toastMsg ? `${toastMsg} (Gönderildi)` : 'Gönderildi'))
-          .catch(() => showToast(toastMsg ? `${toastMsg} (Yerel)` : 'Yerel kaydedildi'));
-      } else if (toastMsg) {
-        showToast(toastMsg);
-      }
+      postToCloud({
+        op: 'saveAll',
+        teamCode: state.teamCode,
+        adminPin: state.adminPin,
+        ...payload
+      }, toastMsg);
     }
 
     let lastCloudUpdatedAt = null;
     let lastPullTs = 0;
 
+    function showLockScreen(errMsg) {
+      document.getElementById('lockScreen').classList.add('open');
+      const errEl = document.getElementById('lockError');
+      if (errMsg) {
+        errEl.textContent = errMsg;
+        errEl.classList.add('show');
+      } else {
+        errEl.classList.remove('show');
+      }
+    }
+
+    function hideLockScreen() {
+      document.getElementById('lockScreen').classList.remove('open');
+    }
+
+    function unlockWithTeamCode() {
+      const code = document.getElementById('lockCodeInput').value.trim();
+      const btn = document.getElementById('btnUnlockTeam');
+      if (!code) return;
+      btn.disabled = true;
+      btn.textContent = 'Doğrulanıyor...';
+
+      const sep = state.gasUrl.includes('?') ? '&' : '?';
+      fetch(`${state.gasUrl}${sep}action=state&code=${encodeURIComponent(code)}&_t=${Date.now()}`, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(res => {
+          btn.disabled = false;
+          btn.textContent = 'Giriş Yap';
+          if (res && res.status === 'ok' && res.state) {
+            state.teamCode = code;
+            localStorage.setItem(TEAM_CODE_KEY, code);
+            hideLockScreen();
+            handleRemotePayload(res.state, true);
+            startAutoSync();
+            showToast('Hoş geldiniz!');
+            if (!state.myProfile) {
+              setTimeout(() => openProfileModal(), 350);
+            }
+          } else {
+            showLockScreen('Hatalı ekip kodu. Lütfen tekrar deneyin.');
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = 'Giriş Yap';
+          showLockScreen('Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edin.');
+        });
+    }
+
     function handleRemotePayload(remote, silent) {
       if (!remote || typeof remote !== 'object') return;
-      const isCloudEmpty = !remote.updatedAt && !remote.config && !remote.notes;
-      if (isCloudEmpty) {
-        // Bulut tamamen boşsa ama bu cihazda önceden eklenmiş not varsa otomatik buluta yükle
-        if (Object.keys(state.notes || {}).length > 0) {
-          persistState(silent ? '' : 'Yerel notlar buluta aktarıldı');
-        }
+      if (remote.updatedAt && remote.updatedAt === lastCloudUpdatedAt && silent) {
         return;
       }
-
-      if (remote.updatedAt && remote.updatedAt === lastCloudUpdatedAt && silent) {
-        return; // Değişiklik yok, gereksiz yeniden çizim yapma
-      }
-
       lastCloudUpdatedAt = remote.updatedAt || null;
       applyRemoteState(remote);
       renderAll();
@@ -3521,22 +4421,25 @@
     }
 
     function pullFromCloud(silent = false) {
+      if (!state.teamCode) {
+        showLockScreen();
+        return;
+      }
       const now = Date.now();
       if (silent && now - lastPullTs < 8000) return;
       lastPullTs = now;
 
-      if (state.isGasNative) {
-        google.script.run
-          .withSuccessHandler(remote => handleRemotePayload(remote, silent))
-          .withFailureHandler(err => {
-            if (!silent) showToast('Bulut okuma hatası: ' + (err.message || err));
-          })
-          .getAppState();
-      } else if (state.gasUrl) {
+      if (state.gasUrl) {
         const sep = state.gasUrl.includes('?') ? '&' : '?';
-        fetch(`${state.gasUrl}${sep}action=state&_t=${now}`, { cache: 'no-store' })
+        fetch(`${state.gasUrl}${sep}action=state&code=${encodeURIComponent(state.teamCode)}&_t=${now}`, { cache: 'no-store' })
           .then(r => r.json())
           .then(res => {
+            if (res && res.status === 'unauthorized') {
+              localStorage.removeItem(TEAM_CODE_KEY);
+              state.teamCode = '';
+              showLockScreen('Ekip kodu değişmiş veya geçersiz. Lütfen tekrar girin.');
+              return;
+            }
             if (res && res.status === 'ok' && res.state) {
               handleRemotePayload(res.state, silent);
             }
@@ -3547,15 +4450,15 @@
       }
     }
 
+    let autoSyncStarted = false;
     function startAutoSync() {
-      if (!state.isGasNative && !state.gasUrl) return;
-      // Sekmeye veya telefon uygulamasına geri dönüldüğünde otomatik çek
+      if (autoSyncStarted || !state.gasUrl) return;
+      autoSyncStarted = true;
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') pullFromCloud(true);
       });
       window.addEventListener('focus', () => pullFromCloud(true));
       window.addEventListener('online', () => pullFromCloud(true));
-      // Açıkken her 30 saniyede bir arka planda sessiz kontrol et
       setInterval(() => {
         if (document.visibilityState === 'visible') pullFromCloud(true);
       }, 30000);
@@ -3592,9 +4495,8 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(THEME_KEY, theme);
-      document.getElementById('btnTheme').innerHTML = theme === 'dark'
-        ? '☀<span class="hide-xs"> Açık Mod</span>'
-        : '🌙<span class="hide-xs"> Koyu Mod</span>';
+      const lbl = document.getElementById('navThemeLabel');
+      if (lbl) lbl.textContent = theme === 'dark' ? '☀ Açık Mod' : '🌙 Koyu Mod';
       if (ttWave) {
         ttWave.update(theme === 'dark'
           ? { color: '#FFFFFF', opacity: 0.18 }
@@ -3631,18 +4533,130 @@
       );
       applyTheme(savedTheme);
 
-      // Event bindings
-      document.getElementById('btnTheme').addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      // Lock screen bindings
+      document.getElementById('btnUnlockTeam').addEventListener('click', unlockWithTeamCode);
+      document.getElementById('lockCodeInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') unlockWithTeamCode();
       });
 
-      document.getElementById('btnToday').addEventListener('click', () => {
+      // Hamburger Drawer bindings
+      document.getElementById('btnMenu').addEventListener('click', openDrawer);
+      document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('btnDrawerProfile').addEventListener('click', () => { closeDrawer(); openProfileModal(); });
+      document.getElementById('btnClearProfile').addEventListener('click', () => {
+        state.myProfile = '';
+        localStorage.removeItem(PROFILE_KEY);
+        closeModal('profileModal');
+        renderAll();
+        showToast('Profil kaldırıldı');
+      });
+
+      const goToday = () => {
         const now = new Date();
         state.viewYear = now.getFullYear();
         state.viewMonth = now.getMonth();
         renderCalendar();
         showToast('Bugüne gidildi');
+      };
+
+      document.getElementById('btnToday').addEventListener('click', goToday);
+      document.getElementById('navToday').addEventListener('click', () => { closeDrawer(); goToday(); });
+
+      document.getElementById('btnQuery').addEventListener('click', openQueryModal);
+      document.getElementById('navQuery').addEventListener('click', () => { closeDrawer(); openQueryModal(); });
+      document.getElementById('queryDateInput').addEventListener('change', renderQueryResult);
+      document.getElementById('queryPersonSelect').addEventListener('change', renderQueryResult);
+      document.getElementById('btnQueryJumpMonth').addEventListener('click', () => {
+        const val = document.getElementById('queryDateInput').value;
+        if (!val) return;
+        const [y, m] = val.split('-').map(Number);
+        state.viewYear = y;
+        state.viewMonth = m - 1;
+        closeModal('queryModal');
+        renderCalendar();
+      });
+
+      document.getElementById('btnNotesTop').addEventListener('click', () => openNotesModal());
+      document.getElementById('navNotes').addEventListener('click', () => { closeDrawer(); openNotesModal(); });
+      document.querySelectorAll('[data-notes-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNotesTab = btn.getAttribute('data-notes-tab');
+          state.selectedNoteDates.clear();
+          renderNotesModal();
+        });
+      });
+      document.getElementById('notesSearchInput').addEventListener('input', e => {
+        state.notesSearch = e.target.value;
+        renderNotesModal();
+      });
+      document.getElementById('chkNotesSelectAll').addEventListener('change', e => {
+        const source = state.activeNotesTab === 'private' ? state.privateNotes : state.notes;
+        state.selectedNoteDates.clear();
+        if (e.target.checked) {
+          Object.keys(source || {}).forEach(k => { if (source[k]) state.selectedNoteDates.add(k); });
+        }
+        renderNotesModal();
+      });
+      document.getElementById('btnBulkDeleteNotes').addEventListener('click', deleteSelectedNotes);
+
+      document.getElementById('navHolidays').addEventListener('click', () => {
+        closeDrawer();
+        renderHolidaysModal(state.viewYear);
+        openModal('holidaysModal');
+      });
+
+      document.getElementById('navTheme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('navTeams').addEventListener('click', () => {
+        closeDrawer();
+        requireAdmin(() => {
+          renderTeamModal();
+          openModal('teamsModal');
+        });
+      });
+
+      document.getElementById('navSync').addEventListener('click', () => {
+        closeDrawer();
+        updateSyncIndicator();
+        openModal('syncModal');
+      });
+
+      document.getElementById('navAdmin').addEventListener('click', () => {
+        closeDrawer();
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          state.adminPin = '';
+          localStorage.removeItem(ADMIN_PIN_KEY);
+          updateDrawerUi();
+          showToast('Admin oturumu kapatıldı');
+        } else {
+          requireAdmin(() => {});
+        }
+      });
+
+      document.getElementById('btnVerifyAdminPin').addEventListener('click', verifyAdminPin);
+      document.getElementById('adminPinInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') verifyAdminPin();
+      });
+
+      document.getElementById('navLogout').addEventListener('click', () => {
+        closeDrawer();
+        if (!confirm('Ekip kodundan çıkış yapılsın mı?')) return;
+        localStorage.removeItem(TEAM_CODE_KEY);
+        localStorage.removeItem(ADMIN_PIN_KEY);
+        localStorage.removeItem(STORAGE_KEY);
+        state.teamCode = '';
+        state.adminPin = '';
+        state.isAdmin = false;
+        state.config = structuredClone(DEFAULT_CONFIG);
+        state.notes = {};
+        renderAll();
+        showLockScreen();
       });
 
       document.getElementById('btnPrevMonth').addEventListener('click', () => {
@@ -3679,11 +4693,6 @@
         renderCalendar();
       });
 
-      document.getElementById('btnTeams').addEventListener('click', () => {
-        renderTeamModal();
-        openModal('teamsModal');
-      });
-
       document.querySelectorAll('[data-team-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeTeamTab = btn.getAttribute('data-team-tab');
@@ -3692,12 +4701,8 @@
       });
 
       document.getElementById('btnResetConfig').addEventListener('click', () => {
-        if (!confirm('Ekip listesi ve döngü ayarları varsayılan Excel düzenine sıfırlansın mı?')) return;
-        state.config = structuredClone(DEFAULT_CONFIG);
-        state.selectedPeople.clear();
-        persistState('Varsayılanlara sıfırlandı');
-        renderTeamModal();
-        renderAll();
+        pullFromCloud(false);
+        setTimeout(() => renderTeamModal(), 600);
       });
 
       document.getElementById('btnSaveDay').addEventListener('click', saveDayModal);
@@ -3710,11 +4715,6 @@
 
       document.getElementById('btnHolPrevYear').addEventListener('click', () => renderHolidaysModal(holidaysModalYear - 1));
       document.getElementById('btnHolNextYear').addEventListener('click', () => renderHolidaysModal(holidaysModalYear + 1));
-
-      document.getElementById('btnSync').addEventListener('click', () => {
-        updateSyncIndicator();
-        openModal('syncModal');
-      });
 
       document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
         state.gasUrl = document.getElementById('gasUrlInput').value.trim();
@@ -3764,7 +4764,9 @@
       });
 
       renderAll();
-      if (state.isGasNative || state.gasUrl) {
+      if (!state.teamCode) {
+        showLockScreen();
+      } else {
         pullFromCloud(true);
         startAutoSync();
       }
