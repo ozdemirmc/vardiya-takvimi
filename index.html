@@ -1,0 +1,3454 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Vardiya Takvimi — ABC &amp; R1/R2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* TT Brand Theme Tokens */
+      --tt-red-primary: #C00000;
+      --tt-red-vivid: #C90D0E;
+      --tt-red-hover: #920708;
+      --tt-red-ruby: #AC0A11;
+      --tt-red-maroon: #8B0405;
+      --tt-red-coral: #E94235;
+
+      --tt-carbon: #231F20;
+      --tt-charcoal: #262626;
+      --tt-slate: #363843;
+      --tt-gray-dark: #404040;
+      --tt-graphite: #595959;
+
+      --tt-gray-muted: #7F7F7F;
+      --tt-silver: #999999;
+      --tt-steel: #A6AAA9;
+      --tt-divider: #C9C9C9;
+      --tt-border-light: #D9D9D9;
+      --tt-surface: #F2F3FA;
+      --tt-white: #FFFFFF;
+
+      --tt-sand-gold: #B19C7D;
+      --tt-sage-green: #97AF9F;
+      --tt-soft-violet: #846CF5;
+
+      --tt-gradient-hero: linear-gradient(135deg, #C90D0E 12%, #404040 54%);
+      --tt-gradient-dark: linear-gradient(135deg, #231F20 0%, #363843 60%, #404040 100%);
+      --tt-gradient-metal: linear-gradient(90deg, #D1D1D1 0%, #262626 51%, #6B6D71 100%);
+
+      /* Semantic Light Theme */
+      --bg-page: var(--tt-surface);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #FFFFFF;
+      --bg-subtle: #F7F8FC;
+      --bg-hover: #ECEEF7;
+      --bg-weekend: #FAF7F5;
+      --bg-sunday: #F3F4F8;
+      --text-primary: var(--tt-carbon);
+      --text-secondary: var(--tt-gray-dark);
+      --text-muted: var(--tt-gray-muted);
+      --border-color: var(--tt-border-light);
+      --border-strong: var(--tt-divider);
+      --shadow-sm: 0 2px 8px rgba(35, 31, 32, 0.06);
+      --shadow-md: 0 8px 24px rgba(35, 31, 32, 0.09);
+      --shadow-lg: 0 18px 42px rgba(35, 31, 32, 0.18);
+
+      /* Shift Badge Colors (Light) */
+      --abc-day-bg: #EEF4F0;
+      --abc-day-border: #97AF9F;
+      --abc-day-text: #23402E;
+      --abc-night-bg: #F3EFFD;
+      --abc-night-border: #846CF5;
+      --abc-night-text: #3B288A;
+      --r1-bg: #FBF6EE;
+      --r1-border: #B19C7D;
+      --r1-text: #594426;
+      --r2-bg: #ECEEF2;
+      --r2-border: #595959;
+      --r2-text: #231F20;
+      --sat-bg: #FDECEC;
+      --sat-border: #E94235;
+      --sat-text: #8B0405;
+      --match-bg: rgba(192, 0, 0, 0.09);
+      --match-ring: #C00000;
+      --note-bg: #FFF8E7;
+      --note-border: #D9B87A;
+      --note-text: #6B4E16;
+
+      /* Hybrid Shift Band Colors (Light) */
+      --band-day-bg: #FFFBEB;
+      --band-day-border: #E6C97A;
+      --band-day-badge: #F5D98A;
+      --band-day-text: #3B2E0A;
+      --band-night-bg: #162447;
+      --band-night-border: #2C3E6B;
+      --band-night-badge: rgba(255, 255, 255, 0.16);
+      --band-night-text: #FFFFFF;
+
+      /* Official Holiday / Arife Indicators (Light) */
+      --hol-bg: #EBF5F0;
+      --hol-border: #5E9E7E;
+      --hol-accent: #1B6B46;
+      --half-bg: #FDF5E6;
+      --half-border: #D4A14A;
+      --half-accent: #8A5A0A;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: var(--tt-carbon);
+      --bg-card: rgba(38, 38, 38, 0.92);
+      --bg-card-solid: #262626;
+      --bg-subtle: #2F313A;
+      --bg-hover: #3B3D48;
+      --bg-weekend: rgba(54, 56, 67, 0.72);
+      --bg-sunday: rgba(35, 31, 32, 0.75);
+      --text-primary: #FFFFFF;
+      --text-secondary: #D9D9D9;
+      --text-muted: #A6AAA9;
+      --border-color: #404040;
+      --border-strong: #595959;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+
+      --abc-day-bg: rgba(151, 175, 159, 0.16);
+      --abc-day-border: #97AF9F;
+      --abc-day-text: #DCE8DF;
+      --abc-night-bg: rgba(132, 108, 245, 0.18);
+      --abc-night-border: #846CF5;
+      --abc-night-text: #DDD5FF;
+      --r1-bg: rgba(177, 156, 125, 0.18);
+      --r1-border: #B19C7D;
+      --r1-text: #F0E3CE;
+      --r2-bg: rgba(166, 170, 169, 0.14);
+      --r2-border: #7F7F7F;
+      --r2-text: #E5E7EB;
+      --sat-bg: rgba(233, 66, 53, 0.2);
+      --sat-border: #E94235;
+      --sat-text: #FFD2CE;
+      --match-bg: rgba(201, 13, 14, 0.22);
+      --match-ring: #E94235;
+      --note-bg: rgba(177, 156, 125, 0.18);
+      --note-border: #B19C7D;
+      --note-text: #F5E6CB;
+
+      /* Hybrid Shift Band Colors (Dark) */
+      --band-day-bg: rgba(245, 217, 138, 0.14);
+      --band-day-border: #B19C7D;
+      --band-day-badge: rgba(245, 217, 138, 0.24);
+      --band-day-text: #FFF3D1;
+      --band-night-bg: #121D38;
+      --band-night-border: #334B82;
+      --band-night-badge: rgba(255, 255, 255, 0.14);
+      --band-night-text: #F0F4FF;
+
+      /* Official Holiday / Arife Indicators (Dark) */
+      --hol-bg: rgba(94, 158, 126, 0.22);
+      --hol-border: #5E9E7E;
+      --hol-accent: #8EE0B5;
+      --half-bg: rgba(212, 161, 74, 0.2);
+      --half-border: #D4A14A;
+      --half-accent: #F4CA7A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full-Page TT Wave Canvas (Fixed Background Layer) */
+    #tt-wave-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-display {
+      font-family: "Oswald", "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--tt-gradient-hero);
+      color: var(--tt-white);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-accent-bar {
+      height: 3px;
+      background: var(--tt-gradient-metal);
+    }
+
+    .hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--tt-red-primary);
+      color: #FFFFFF;
+      border-color: var(--tt-red-maroon);
+    }
+
+    .btn-primary:hover {
+      background: var(--tt-red-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--tt-red-coral);
+      border-color: rgba(233, 66, 53, 0.35);
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(233, 66, 53, 0.12);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tt-sage-green);
+      display: inline-block;
+    }
+
+    .sync-dot.local {
+      background: var(--tt-sand-gold);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Today Summary Strip */
+    .today-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--tt-red-primary);
+    }
+
+    .kpi-card.kpi-abc::before { background: var(--tt-soft-violet); }
+    .kpi-card.kpi-r12::before { background: var(--tt-sand-gold); }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Filter / Highlight Panel */
+    .filter-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      min-width: 118px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--tt-red-primary);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--tt-red-primary);
+      border-color: var(--tt-red-maroon);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(192, 0, 0, 0.28);
+    }
+
+    .chip-sub {
+      font-size: 0.68rem;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    .match-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--match-bg);
+      border: 1px solid var(--match-ring);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .match-banner.visible {
+      display: flex;
+    }
+
+    .match-banner strong {
+      color: var(--tt-red-primary);
+    }
+
+    [data-theme="dark"] .match-banner strong {
+      color: #FF7B72;
+    }
+
+    /* Calendar Toolbar */
+    .cal-toolbar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-label {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      min-width: 195px;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--tt-red-primary);
+      border-color: var(--tt-red-primary);
+      color: #FFFFFF;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-jump {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--tt-red-primary);
+      color: #FFFFFF;
+    }
+
+    /* Legend Strip */
+    .legend-bar {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+
+    /* Hybrid Week-Strip Calendar (Option A) */
+    .hybrid-list {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hybrid-week {
+      display: grid;
+      grid-template-columns: 1fr 230px 76px;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hybrid-week.is-current-week {
+      border: 2px solid var(--tt-red-primary);
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.12);
+    }
+
+    .hybrid-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hybrid-days-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .hybrid-day-pill {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .hybrid-day-pill:hover {
+      border-color: var(--tt-red-primary);
+      background: var(--bg-hover);
+    }
+
+    .hybrid-day-pill.other-month {
+      opacity: 0.45;
+    }
+
+    .hybrid-day-pill.is-today {
+      border: 2px solid var(--tt-red-primary);
+      background: var(--sat-bg);
+    }
+
+    .hybrid-day-pill.is-holiday {
+      background: var(--hol-bg);
+      border-color: var(--hol-border);
+    }
+
+    .hybrid-day-pill.is-halfday {
+      background: var(--half-bg);
+      border-color: var(--half-border);
+    }
+
+    .hybrid-sat.is-holiday, .hybrid-sun.is-holiday {
+      box-shadow: inset 0 0 0 2px var(--hol-border);
+    }
+
+    .day-markers {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .marker-hol {
+      color: var(--hol-accent);
+      font-size: 0.78rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .marker-half {
+      color: var(--half-accent);
+      font-size: 0.78rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .marker-note {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tt-soft-violet);
+      display: inline-block;
+    }
+
+    .holiday-modal-banner {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--hol-border);
+      background: var(--hol-bg);
+      color: var(--hol-accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .holiday-modal-banner.visible {
+      display: flex;
+    }
+
+    .holiday-modal-banner.is-half {
+      border-color: var(--half-border);
+      background: var(--half-bg);
+      color: var(--half-accent);
+    }
+
+    /* Holiday List Modal */
+    .holiday-year-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .holiday-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .holiday-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .holiday-row:hover {
+      border-color: var(--tt-red-primary);
+      background: var(--bg-hover);
+      transform: translateX(2px);
+    }
+
+    .holiday-row.is-past {
+      opacity: 0.58;
+    }
+
+    .holiday-date-pill {
+      min-width: 82px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-align: center;
+      background: var(--hol-bg);
+      border: 1px solid var(--hol-border);
+      color: var(--hol-accent);
+      flex-shrink: 0;
+    }
+
+    .holiday-date-pill.is-half {
+      background: var(--half-bg);
+      border-color: var(--half-border);
+      color: var(--half-accent);
+    }
+
+    .holiday-date-main {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .holiday-date-dow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .holiday-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .holiday-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .holiday-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hybrid-day-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.78rem;
+    }
+
+    .hybrid-day-date {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .hybrid-day-dow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hybrid-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hybrid-band:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hybrid-band-day {
+      background: var(--band-day-bg);
+      border-color: var(--band-day-border);
+      color: var(--band-day-text);
+    }
+
+    .hybrid-band-night {
+      background: var(--band-night-bg);
+      border-color: var(--band-night-border);
+      color: var(--band-night-text);
+    }
+
+    .hybrid-band-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .hybrid-band-col + .hybrid-band-col {
+      border-left: 1px solid rgba(128, 128, 128, 0.25);
+      padding-left: 12px;
+    }
+
+    .hybrid-band-night .hybrid-band-col + .hybrid-band-col {
+      border-left-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .hybrid-band-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hybrid-band-day .hybrid-band-badge {
+      background: var(--band-day-badge);
+      color: var(--band-day-text);
+    }
+
+    .hybrid-band-night .hybrid-band-badge {
+      background: var(--band-night-badge);
+      color: var(--band-night-text);
+    }
+
+    .hybrid-band-names {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .hybrid-sat {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--sat-bg);
+      border: 1px solid var(--sat-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hybrid-sat:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hybrid-sat.is-today {
+      border: 2px solid var(--tt-red-primary);
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.14);
+    }
+
+    .hybrid-sat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--sat-text);
+    }
+
+    .hybrid-sat-item {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      line-height: 1.32;
+    }
+
+    .hybrid-sat-item-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .hybrid-sat-item-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hybrid-sun {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-sunday);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+
+    .hybrid-sun:hover {
+      border-color: var(--tt-red-primary);
+    }
+
+    .hybrid-sun.is-today {
+      border: 2px solid var(--tt-red-primary);
+    }
+
+    .hybrid-sun-date {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Excel-Style Modern Table View */
+    .excel-table-wrap {
+      padding: 12px 16px;
+      overflow-x: auto;
+    }
+
+    .excel-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.8rem;
+    }
+
+    .excel-table th {
+      background: var(--tt-carbon);
+      color: #FFFFFF;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    .excel-table th.th-night {
+      background: #162447;
+    }
+
+    .excel-table th.th-sat {
+      background: var(--tt-red-primary);
+    }
+
+    .excel-table td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-color);
+      vertical-align: top;
+      background: var(--bg-card-solid);
+    }
+
+    .excel-table tr.is-current-week td:first-child {
+      border-left: 4px solid var(--tt-red-primary);
+    }
+
+    .excel-table td.td-day {
+      background: var(--band-day-bg);
+      color: var(--band-day-text);
+      font-weight: 600;
+    }
+
+    .excel-table td.td-night {
+      background: var(--band-night-bg);
+      color: var(--band-night-text);
+      font-weight: 600;
+    }
+
+    .excel-table td.td-sat {
+      background: var(--sat-bg);
+      color: var(--sat-text);
+    }
+
+    @media (max-width: 980px) {
+      .hybrid-week {
+        grid-template-columns: 1fr;
+      }
+      .hybrid-band {
+        grid-template-columns: 1fr;
+      }
+      .hybrid-band-col + .hybrid-band-col {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(128, 128, 128, 0.25);
+        padding-top: 8px;
+      }
+      .hybrid-band-night .hybrid-band-col + .hybrid-band-col {
+        border-top-color: rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hybrid-days-strip {
+        grid-template-columns: repeat(5, minmax(56px, 1fr));
+      }
+    }
+
+    /* Calendar Month Grid */
+    .cal-grid-wrap {
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(118px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+    }
+
+    .cal-weekday.wknd {
+      color: var(--tt-red-primary);
+    }
+
+    [data-theme="dark"] .cal-weekday.wknd {
+      color: #FF7B72;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(118px, 1fr));
+      gap: 8px;
+    }
+
+    .day-cell {
+      min-height: 148px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-solid);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+
+    .day-cell:hover {
+      border-color: var(--tt-red-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .day-cell.other-month {
+      opacity: 0.42;
+    }
+
+    .day-cell.is-saturday {
+      background: var(--bg-weekend);
+    }
+
+    .day-cell.is-sunday {
+      background: var(--bg-sunday);
+    }
+
+    .day-cell.is-today {
+      border: 2px solid var(--tt-red-primary);
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.14);
+    }
+
+    .day-cell.has-match {
+      border: 2px solid var(--match-ring);
+      background: var(--match-bg);
+    }
+
+    .day-cell.dimmed {
+      opacity: 0.46;
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .day-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .day-num {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .today-pill {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--tt-red-primary);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .week-badge {
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .override-dot {
+      font-size: 0.72rem;
+      color: var(--tt-red-primary);
+      font-weight: 700;
+      title: "Manuel düzenleme";
+    }
+
+    .match-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--tt-red-primary);
+      color: #FFFFFF;
+      align-self: flex-start;
+      letter-spacing: 0.03em;
+    }
+
+    .shift-box {
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.71rem;
+      line-height: 1.28;
+      border-left: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .shift-box-label {
+      font-size: 0.61rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.8;
+    }
+
+    .shift-box-val {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .shift-abc-day { background: var(--abc-day-bg); border-left-color: var(--abc-day-border); color: var(--abc-day-text); }
+    .shift-abc-night { background: var(--abc-night-bg); border-left-color: var(--abc-night-border); color: var(--abc-night-text); }
+    .shift-r1 { background: var(--r1-bg); border-left-color: var(--r1-border); color: var(--r1-text); }
+    .shift-r2 { background: var(--r2-bg); border-left-color: var(--r2-border); color: var(--r2-text); }
+    .shift-sat { background: var(--sat-bg); border-left-color: var(--sat-border); color: var(--sat-text); }
+
+    .shift-box.hl {
+      outline: 2px solid var(--tt-red-primary);
+      outline-offset: -1px;
+      box-shadow: 0 2px 6px rgba(192, 0, 0, 0.22);
+    }
+
+    .hl-name {
+      background: var(--tt-red-primary);
+      color: #FFFFFF;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .sunday-rest {
+      margin-top: auto;
+      margin-bottom: auto;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 4px;
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+    }
+
+    .day-note {
+      margin-top: auto;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+      font-size: 0.67rem;
+      font-weight: 600;
+      line-height: 1.25;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Weekly List View */
+    .weekly-list {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .week-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-card-solid);
+      overflow: hidden;
+    }
+
+    .week-card.is-current-week {
+      border: 2px solid var(--tt-red-primary);
+    }
+
+    .week-card-head {
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .week-card-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-card-body {
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .week-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .week-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .week-notes-row {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-subtle);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 19, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 15px 20px;
+      background: var(--tt-gradient-hero);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--tt-red-primary);
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.14);
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--tt-red-primary);
+      border-color: var(--tt-red-maroon);
+      color: #FFFFFF;
+    }
+
+    .roster-group {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roster-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .roster-group-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    .roster-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      flex: 1;
+    }
+
+    .roster-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .roster-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roster-col-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tt-red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .roster-col-title {
+      color: #FF7B72;
+    }
+
+    .quick-add-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    .quick-add-bar .form-input {
+      flex: 1.4;
+      min-width: 180px;
+    }
+
+    .quick-add-bar .form-select {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .member-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      transition: all 0.14s ease;
+    }
+
+    .icon-mini-btn:hover {
+      border-color: var(--tt-red-primary);
+      color: var(--tt-red-primary);
+    }
+
+    .icon-mini-btn.del:hover {
+      background: rgba(233, 66, 53, 0.14);
+      border-color: var(--tt-red-coral);
+      color: var(--tt-red-coral);
+    }
+
+    @media (max-width: 760px) {
+      .roster-board { grid-template-columns: 1fr; }
+    }
+
+    .add-member-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .info-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--tt-red-primary);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      background: var(--tt-carbon);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--tt-red-vivid);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .today-grid { grid-template-columns: 1fr; }
+      .week-card-body { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .hero-inner { padding: 12px 14px; }
+      .main-container { padding: 12px 12px 36px; }
+      .brand-title { font-size: 1.18rem; }
+      .month-label { font-size: 1.18rem; min-width: 150px; }
+      .week-card-body { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .filter-row-label { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Page TT Corporate Stepped Wave Background -->
+  <canvas id="tt-wave-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Corporate Header -->
+    <header class="hero-header">
+      <div class="hero-inner">
+        <div class="brand-block">
+          <div class="brand-emblem">TT</div>
+          <div>
+            <div class="brand-title">Vardiya Takvimi</div>
+            <div class="brand-sub">Paket Basım (ABC) &amp; Kontrol Takip (R1 / R2) Ortak Planı</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-header" id="btnToday" type="button">Bugün</button>
+          <button class="btn btn-header" id="btnTeams" type="button">Ekip Yönetimi</button>
+          <button class="btn btn-header" id="btnSync" type="button">
+            <span class="sync-dot local" id="syncDot"></span>
+            <span id="syncLabel">Yerel Mod</span>
+          </button>
+          <button class="btn btn-header" id="btnTheme" type="button" title="Tema Değiştir">Koyu Mod</button>
+        </div>
+      </div>
+      <div class="hero-accent-bar"></div>
+    </header>
+
+    <main class="main-container">
+      <!-- Today KPI Strip -->
+      <section class="today-grid" id="todayStrip"></section>
+
+      <!-- Calendar Card -->
+      <section class="card">
+        <div class="cal-toolbar">
+          <div class="month-nav">
+            <button class="nav-icon-btn" id="btnPrevMonth" type="button" aria-label="Önceki Ay">&#8249;</button>
+            <div class="month-label" id="monthLabel">ARALIK 2026</div>
+            <button class="nav-icon-btn" id="btnNextMonth" type="button" aria-label="Sonraki Ay">&#8250;</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnHolidays" title="Yılın Resmi ve Dini Tatilleri">
+              <span class="marker-hol">★</span>
+              <span id="btnHolidaysLabel">Tatiller (2026)</span>
+            </button>
+            <input type="month" class="month-jump" id="monthJumpInput" aria-label="Ay Seç">
+            <div class="segmented" role="tablist">
+              <button type="button" id="viewMonthBtn" class="active">Hibrit Takvim</button>
+              <button type="button" id="viewWeekBtn">Tablo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--band-day-bg);border-color:var(--band-day-border);"></span>☀ Gündüz</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--band-night-bg);border-color:var(--band-night-border);"></span>☾ Gece</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--sat-bg);border-color:var(--sat-border);"></span>Cumartesi Nöbeti</span>
+          <span class="legend-item"><span class="marker-hol">★</span>Resmi / Dini Tatil</span>
+          <span class="legend-item"><span class="marker-half">◐</span>Arife (Yarım Gün)</span>
+          <span class="legend-item"><span class="marker-note"></span>Özel Not</span>
+          <span class="legend-item" style="margin-left:auto;">Detay ve düzenleme için güne tıklayın</span>
+        </div>
+
+        <div id="calendarContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Day Detail & Note Modal -->
+  <div class="modal-backdrop" id="dayModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <h3 id="dayModalTitle">GÜN DETAYI</h3>
+        <button class="modal-close" type="button" data-close="dayModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="holiday-modal-banner" id="dayHolidayBanner"></div>
+        <div class="form-group">
+          <label class="form-label" for="editDayNote">Özel Not / İzin / Fazla Mesai</label>
+          <textarea class="form-textarea" id="editDayNote" rows="3" placeholder="Örn: Yıllık izin, fazla mesai, özel not..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-danger-ghost" type="button" id="btnDeleteNote" style="margin-right:auto;display:none;">Notu Sil</button>
+        <button class="btn btn-secondary" type="button" data-close="dayModal">İptal</button>
+        <button class="btn btn-primary" type="button" id="btnSaveDay">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team & Shift Management Modal -->
+  <div class="modal-backdrop" id="teamsModal">
+    <div class="modal" style="max-width:880px;">
+      <div class="modal-head">
+        <h3>Ekip &amp; Personel Yönetimi</h3>
+        <button class="modal-close" type="button" data-close="teamsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-team-tab="board">Ekipler &amp; Transfer</button>
+          <button type="button" class="tab-btn" data-team-tab="directory">Tüm Personel Listesi</button>
+          <button type="button" class="tab-btn" data-team-tab="settings">Döngü &amp; Ekip Adları</button>
+        </div>
+        <div id="teamModalContent"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-danger-ghost" type="button" id="btnResetConfig" style="margin-right:auto;">Varsayılanlara Sıfırla</button>
+        <button class="btn btn-primary" type="button" data-close="teamsModal">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Holidays List Modal -->
+  <div class="modal-backdrop" id="holidaysModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-head">
+        <h3 id="holidaysModalTitle">Resmi &amp; Dini Tatiller</h3>
+        <button class="modal-close" type="button" data-close="holidaysModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="holiday-year-bar">
+          <button type="button" class="nav-icon-btn" id="btnHolPrevYear" aria-label="Önceki Yıl">&#8249;</button>
+          <div style="text-align:center;">
+            <div class="font-display" id="holidaysYearLabel" style="font-size:1.25rem;font-weight:700;">2026</div>
+            <div id="holidaysYearSummary" style="font-size:0.74rem;color:var(--text-muted);"></div>
+          </div>
+          <button type="button" class="nav-icon-btn" id="btnHolNextYear" aria-label="Sonraki Yıl">&#8250;</button>
+        </div>
+        <div class="holiday-list" id="holidaysListContainer"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.74rem;color:var(--text-muted);margin-right:auto;">Tıklanan tatilin ayına doğrudan gidilir</span>
+        <button class="btn btn-primary" type="button" data-close="holidaysModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>Senkronizasyon &amp; Yedekleme</h3>
+        <button class="modal-close" type="button" data-close="syncModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box" id="syncStatusDesc"></div>
+        <div class="form-group" id="gasUrlGroup">
+          <label class="form-label" for="gasUrlInput">Google Apps Script Web Uygulaması URL'si (Opsiyonel)</label>
+          <input type="url" class="form-input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="btn btn-primary btn-sm" type="button" id="btnSaveGasUrl">Bağlan &amp; Eşitle</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="btnPullGas">Buluttan Çek</button>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border-color);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div class="form-label">JSON Yedekleme (Offline)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" type="button" id="btnExportJson">Yedeği İndir (.json)</button>
+            <label class="btn btn-secondary btn-sm" style="margin:0;">
+              Yedekten Yükle (.json)
+              <input type="file" id="inputImportJson" accept=".json" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" type="button" data-close="syncModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. TT BRAND STEPPED WAVE RIBBON EFFECT (Full-Page Canvas)
+       ===================================================================== */
+    function initTTWave(canvas, options = {}) {
+      const ctx = canvas.getContext('2d');
+      const cfg = {
+        color: options.color || '#C00000',
+        opacity: options.opacity ?? 0.13,
+        animate: options.animate !== false,
+        speed: options.speed ?? 0.30,
+      };
+
+      const ribbons = [
+        { x0: 0.01, x1: 0.96, y1: 0.16, w0: 0.028, w1: 0.002, notchT: 0.45, notchDrop: 0.011, alpha: 0.95 },
+        { x0: 0.15, x1: 0.99, y1: 0.27, w0: 0.032, w1: 0.002, notchT: 0.44, notchDrop: 0.012, alpha: 0.90 },
+        { x0: 0.28, x1: 1.00, y1: 0.39, w0: 0.034, w1: 0.002, notchT: 0.43, notchDrop: 0.012, alpha: 0.80 },
+        { x0: 0.42, x1: 1.00, y1: 0.51, w0: 0.032, w1: 0.002, notchT: 0.42, notchDrop: 0.011, alpha: 0.65 },
+        { x0: 0.56, x1: 1.00, y1: 0.63, w0: 0.028, w1: 0.002, notchT: 0.41, notchDrop: 0.010, alpha: 0.50 },
+        { x0: 0.70, x1: 1.00, y1: 0.75, w0: 0.024, w1: 0.002, notchT: 0.40, notchDrop: 0.009, alpha: 0.35 },
+      ];
+
+      function hexToRgb(hex) {
+        const h = hex.replace('#', '');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      let rafId = null;
+      let t = 0;
+
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const [r, g, b] = hexToRgb(cfg.color);
+
+        ribbons.forEach((rb, idx) => {
+          const phase = t * cfg.speed + idx * 0.55;
+          const sway = cfg.animate ? Math.sin(phase) * 0.006 : 0;
+
+          const p0x = rb.x0 * W, p0y = 1.02 * H;
+          const p2x = rb.x1 * W, p2y = (rb.y1 + sway) * H;
+          const cpx = (rb.x0 * 0.42 + rb.x1 * 0.58) * W;
+          const cpy = (1.02 * 0.62 + rb.y1 * 0.38 + sway * 1.4) * H;
+
+          const steps = 56;
+          const topPts = [];
+          const botPts = [];
+
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const inv = 1 - u;
+            const x = inv * inv * p0x + 2 * inv * u * cpx + u * u * p2x;
+            const y = inv * inv * p0y + 2 * inv * u * cpy + u * u * p2y;
+
+            let halfW = (rb.w0 * (1 - u) + rb.w1 * u) * H;
+            let offsetY = 0;
+            if (u > rb.notchT) {
+              halfW *= 0.62;
+              offsetY = -rb.notchDrop * H * (1 - u * 0.6);
+            }
+            if (u > 0.72) halfW *= 0.58;
+
+            topPts.push([x, y - halfW + offsetY]);
+            botPts.push([x, y + halfW + offsetY]);
+          }
+
+          const shimmer = cfg.animate ? (0.88 + 0.12 * Math.sin(phase * 1.3)) : 1;
+          const aMax = cfg.opacity * rb.alpha * shimmer;
+          const grad = ctx.createLinearGradient(p0x, p0y, p2x, p2y);
+          grad.addColorStop(0.0, `rgba(${r},${g},${b},${(aMax * 0.25).toFixed(3)})`);
+          grad.addColorStop(0.28, `rgba(${r},${g},${b},${aMax.toFixed(3)})`);
+          grad.addColorStop(0.62, `rgba(${r},${g},${b},${(aMax * 0.75).toFixed(3)})`);
+          grad.addColorStop(1.0, `rgba(${r},${g},${b},0)`);
+
+          ctx.beginPath();
+          ctx.moveTo(topPts[0][0], topPts[0][1]);
+          for (let i = 1; i < topPts.length; i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
+          for (let i = botPts.length - 1; i >= 0; i--) ctx.lineTo(botPts[i][0], botPts[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+        });
+
+        if (cfg.animate) {
+          t += 0.016;
+          rafId = requestAnimationFrame(draw);
+        }
+      }
+
+      resize();
+      draw();
+      window.addEventListener('resize', () => { resize(); if (!cfg.animate) draw(); });
+
+      return {
+        update(newOpts) {
+          Object.assign(cfg, newOpts);
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          draw();
+        }
+      };
+    }
+
+    /* =====================================================================
+       2. DEFAULT DATA (Extracted from Vardiya Takvimi.xlsx - Sheet 2)
+       ===================================================================== */
+    const DEFAULT_CONFIG = {
+      // Referans Pazartesi: 2026-01-26 (HFT 5)
+      // ABC: A=Gece, C=Gündüz(1)+Cmt Nöbeti, B=Gündüz(2)
+      // R1/R2: Grup1 (1a+1b)=R1 Gündüz, Grup2 (2a+2b)=R2 Akşam, Cmt Nöbeti=1a (Mehmet, Safa)
+      anchorMonday: '2026-01-26',
+      abcTeams: [
+        { id: 'A', label: 'A Ekibi', members: ['NEJLA YILDIZ', 'ZAFER UYAR'] },
+        { id: 'B', label: 'B Ekibi', members: ['ORHAN KALINTAŞ', 'NUMA DİL'] },
+        { id: 'C', label: 'C Ekibi', members: ['SELİN DEMİRCİ', 'MUHAMMET CİHAT ÖZDEMİR'] }
+      ],
+      rSubgroups: [
+        { id: '1a', group: 1, label: 'Grup 1a (Cmt 1. Hafta)', members: ['MEHMET NAKIŞ', 'SAFA KAYA GÜLER'] },
+        { id: '2a', group: 2, label: 'Grup 2a (Cmt 2. Hafta)', members: ['AYŞENUR KARAKAŞ', 'EFE SEZGİN'] },
+        { id: '1b', group: 1, label: 'Grup 1b (Cmt 3. Hafta)', members: ['HANDE KAYA', 'ABDURRAHMAN SARIMERMER'] },
+        { id: '2b', group: 2, label: 'Grup 2b (Cmt 4. Hafta)', members: ['OĞUZHAN ARSLAN'] }
+      ],
+      pool: []
+    };
+
+    const DEFAULT_NOTES = {};
+
+    /* Türkiye Resmi Milli & Dini Bayramları (Sabit tatiller her yıl + Diyanet 2025-2030) */
+    const FIXED_HOLIDAYS_TR = {
+      '01-01': { name: 'Yılbaşı', type: 'full' },
+      '04-23': { name: 'Ulusal Egemenlik ve Çocuk Bayramı', type: 'full' },
+      '05-01': { name: 'Emek ve Dayanışma Günü', type: 'full' },
+      '05-19': { name: 'Atatürk\'ü Anma, Gençlik ve Spor Bayramı', type: 'full' },
+      '07-15': { name: 'Demokrasi ve Millî Birlik Günü', type: 'full' },
+      '08-30': { name: 'Zafer Bayramı', type: 'full' },
+      '10-28': { name: 'Cumhuriyet Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '10-29': { name: 'Cumhuriyet Bayramı', type: 'full' }
+    };
+
+    const RELIGIOUS_HOLIDAYS_TR = {
+      // 2025
+      '2025-03-29': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2025-03-30': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2025-03-31': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2025-04-01': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2025-06-05': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2025-06-06': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2025-06-07': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2025-06-08': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2025-06-09': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      // 2026
+      '2026-03-19': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2026-03-20': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2026-03-21': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2026-03-22': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2026-05-26': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2026-05-27': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2026-05-28': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2026-05-29': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2026-05-30': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      // 2027
+      '2027-03-08': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2027-03-09': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2027-03-10': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2027-03-11': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2027-05-15': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2027-05-16': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2027-05-17': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2027-05-18': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2027-05-19': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      // 2028
+      '2028-02-25': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2028-02-26': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2028-02-27': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2028-02-28': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2028-05-04': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2028-05-05': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2028-05-06': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2028-05-07': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2028-05-08': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      // 2029
+      '2029-02-13': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2029-02-14': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2029-02-15': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2029-02-16': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2029-04-23': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2029-04-24': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2029-04-25': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2029-04-26': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2029-04-27': { name: 'Kurban Bayramı 4. Gün', type: 'full' },
+      // 2030
+      '2030-02-03': { name: 'Ramazan Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2030-02-04': { name: 'Ramazan Bayramı 1. Gün', type: 'full' },
+      '2030-02-05': { name: 'Ramazan Bayramı 2. Gün', type: 'full' },
+      '2030-02-06': { name: 'Ramazan Bayramı 3. Gün', type: 'full' },
+      '2030-04-12': { name: 'Kurban Bayramı Arifesi (Yarım Gün)', type: 'half' },
+      '2030-04-13': { name: 'Kurban Bayramı 1. Gün', type: 'full' },
+      '2030-04-14': { name: 'Kurban Bayramı 2. Gün', type: 'full' },
+      '2030-04-15': { name: 'Kurban Bayramı 3. Gün', type: 'full' },
+      '2030-04-16': { name: 'Kurban Bayramı 4. Gün', type: 'full' }
+    };
+
+    function getOfficialHoliday(iso) {
+      const mmdd = iso.slice(5);
+      const fixed = FIXED_HOLIDAYS_TR[mmdd];
+      const rel = RELIGIOUS_HOLIDAYS_TR[iso];
+      if (!fixed && !rel) return null;
+      if (fixed && rel) {
+        return {
+          name: `${fixed.name} & ${rel.name}`,
+          type: (fixed.type === 'full' || rel.type === 'full') ? 'full' : 'half'
+        };
+      }
+      return fixed || rel;
+    }
+
+    const MONTHS_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const DAYS_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    const DAYS_SHORT_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    const STORAGE_KEY = 'tt_vardiya_state_v3';
+    const THEME_KEY = 'tt_vardiya_theme_v2';
+    const GAS_URL_KEY = 'tt_vardiya_gas_url_v2';
+
+    /* =====================================================================
+       3. STATE & STORAGE
+       ===================================================================== */
+    const state = {
+      config: structuredClone(DEFAULT_CONFIG),
+      overrides: {}, // { 'YYYY-MM-DD': { abcDay, abcNight, r1, r2 } }
+      notes: structuredClone(DEFAULT_NOTES),
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(), // 0..11
+      viewMode: 'month', // 'month' | 'week'
+      selectedPeople: new Set(),
+      activeTeamTab: 'board',
+      directorySearch: '',
+      editingIso: null,
+      isGasNative: typeof google !== 'undefined' && !!(google.script && google.script.run),
+      gasUrl: localStorage.getItem(GAS_URL_KEY) || ''
+    };
+
+    let ttWave = null;
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function toIsoDate(year, month0, day) {
+      return `${year}-${String(month0 + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function parseIsoUtc(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
+    function getTodayIso() {
+      const now = new Date();
+      return toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function getMondayUtc(utcMs) {
+      const d = new Date(utcMs);
+      const dow = d.getUTCDay(); // 0=Sun..6=Sat
+      const diff = dow === 0 ? -6 : 1 - dow;
+      return utcMs + diff * 86400000;
+    }
+
+    function getIsoWeekNumber(utcMs) {
+      const d = new Date(utcMs);
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = Date.UTC(d.getUTCFullYear(), 0, 1);
+      return Math.ceil((((d.getTime() - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function formatTeamMembers(members) {
+      return members && members.length ? members.join(' & ') : '—';
+    }
+
+    function formatGroupMembers(members) {
+      return members && members.length ? members.join(', ') : '—';
+    }
+
+    /* =====================================================================
+       4. MATHEMATICAL SHIFT ENGINE (ABC 3-wk + R1/R2 2-wk & 4-wk Sat)
+       ===================================================================== */
+    function computeAutoDay(iso) {
+      const utcMs = parseIsoUtc(iso);
+      const dow = new Date(utcMs).getUTCDay(); // 0=Sun, 1=Mon..6=Sat
+      const monUtc = getMondayUtc(utcMs);
+      const anchorMonUtc = getMondayUtc(parseIsoUtc(state.config.anchorMonday || DEFAULT_CONFIG.anchorMonday));
+      const weekOffset = Math.round((monUtc - anchorMonUtc) / (7 * 86400000));
+      const weekNum = getIsoWeekNumber(utcMs);
+
+      const abc = state.config.abcTeams;
+      const nightIdx = mod(weekOffset, 3);
+      const satDutyIdx = mod(weekOffset + 2, 3); // 1st daytime week -> Saturday duty
+      const day2Idx = mod(weekOffset + 1, 3);    // 2nd daytime week -> Saturday off
+
+      const r1IsGroup1 = mod(weekOffset, 2) === 0;
+      const g1Members = [
+        ...(state.config.rSubgroups.find(s => s.id === '1a')?.members || []),
+        ...(state.config.rSubgroups.find(s => s.id === '1b')?.members || [])
+      ];
+      const g2Members = [
+        ...(state.config.rSubgroups.find(s => s.id === '2a')?.members || []),
+        ...(state.config.rSubgroups.find(s => s.id === '2b')?.members || [])
+      ];
+
+      const satSubOrder = ['1a', '2a', '1b', '2b'];
+      const satSubId = satSubOrder[mod(weekOffset, 4)];
+      const satSubObj = state.config.rSubgroups.find(s => s.id === satSubId);
+
+      const rDayGroupLabel = r1IsGroup1 ? 'R1' : 'R2';
+      const rNightGroupLabel = r1IsGroup1 ? 'R2' : 'R1';
+      const r1Members = r1IsGroup1 ? g1Members : g2Members; // Kontrol Takip Gündüz
+      const r2Members = r1IsGroup1 ? g2Members : g1Members; // Kontrol Takip Gece
+
+      if (dow === 0) {
+        return {
+          iso, dow, weekNum, isSunday: true, isSaturday: false,
+          rDayGroupLabel, rNightGroupLabel,
+          abcDay: '', abcNight: '', r1: '', r2: '',
+          abcDayMembers: [], abcNightMembers: [], r1Members: [], r2Members: []
+        };
+      }
+
+      if (dow === 6) {
+        const satAbcTeam = abc[satDutyIdx];
+        const satKtMembers = satSubObj ? satSubObj.members : [];
+        return {
+          iso, dow, weekNum, isSunday: false, isSaturday: true,
+          rDayGroupLabel, rNightGroupLabel,
+          abcDay: formatTeamMembers(satAbcTeam.members),
+          abcNight: '',
+          r1: formatGroupMembers(satKtMembers),
+          r2: '',
+          satSubId,
+          abcDayMembers: [...satAbcTeam.members],
+          abcNightMembers: [],
+          r1Members: [...satKtMembers],
+          r2Members: []
+        };
+      }
+
+      const dayTeam1 = abc[satDutyIdx];
+      const dayTeam2 = abc[day2Idx];
+      const nightTeam = abc[nightIdx];
+
+      return {
+        iso, dow, weekNum, isSunday: false, isSaturday: false,
+        rDayGroupLabel, rNightGroupLabel,
+        abcDay: `${formatTeamMembers(dayTeam1.members)}  ·  ${formatTeamMembers(dayTeam2.members)}`,
+        abcNight: formatTeamMembers(nightTeam.members),
+        r1: formatGroupMembers(r1Members),
+        r2: formatGroupMembers(r2Members),
+        abcDayMembers: [...dayTeam1.members, ...dayTeam2.members],
+        abcNightMembers: [...nightTeam.members],
+        r1Members: [...r1Members],
+        r2Members: [...r2Members]
+      };
+    }
+
+    function getEffectiveDay(iso) {
+      const auto = computeAutoDay(iso);
+      const ov = state.overrides[iso];
+      const note = state.notes[iso] || '';
+      if (!ov) {
+        return { ...auto, note, isOverridden: false };
+      }
+      return {
+        ...auto,
+        abcDay: ov.abcDay !== undefined ? ov.abcDay : auto.abcDay,
+        abcNight: ov.abcNight !== undefined ? ov.abcNight : auto.abcNight,
+        r1: ov.r1 !== undefined ? ov.r1 : auto.r1,
+        r2: ov.r2 !== undefined ? ov.r2 : auto.r2,
+        note,
+        isOverridden: true
+      };
+    }
+
+    /* =====================================================================
+       5. HIGHLIGHT & COINCIDENCE (DENK GELME) DETECTION
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function textHasPerson(text, person) {
+      if (!text || !person) return false;
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(person)}($|[^\\p{L}\\p{N}])`, 'iu');
+      return re.test(text);
+    }
+
+    function highlightText(text, selectedArr) {
+      let safe = escapeHtml(text);
+      if (!selectedArr.length) return safe;
+      selectedArr.forEach(p => {
+        const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(escapeHtml(p))})(?=$|[^\\p{L}\\p{N}])`, 'giu');
+        safe = safe.replace(re, '$1<span class="hl-name">$2</span>');
+      });
+      return safe;
+    }
+
+    function analyzeDaySelection(day, selectedArr) {
+      if (!selectedArr.length || day.isSunday) {
+        return { anyHit: false, dayShiftHit: false, nightShiftHit: false, sameShiftType: null, boxHits: {} };
+      }
+
+      const inAbcDay = p => textHasPerson(day.abcDay, p);
+      const inAbcNight = p => textHasPerson(day.abcNight, p);
+      const inR1 = p => textHasPerson(day.r1, p);
+      const inR2 = p => textHasPerson(day.r2, p);
+
+      const boxHits = {
+        abcDay: selectedArr.some(inAbcDay),
+        abcNight: selectedArr.some(inAbcNight),
+        r1: selectedArr.some(inR1),
+        r2: selectedArr.some(inR2)
+      };
+      const anyHit = boxHits.abcDay || boxHits.abcNight || boxHits.r1 || boxHits.r2;
+
+      let sameShiftType = null;
+      if (selectedArr.length >= 2) {
+        if (day.isSaturday) {
+          const allOnSat = selectedArr.every(p => inAbcDay(p) || inR1(p));
+          if (allOnSat) sameShiftType = 'sat';
+        } else {
+          const allOnDay = selectedArr.every(p => inAbcDay(p) || inR1(p));
+          const allOnNight = selectedArr.every(p => inAbcNight(p) || inR2(p));
+          if (allOnDay) sameShiftType = 'day';
+          else if (allOnNight) sameShiftType = 'night';
+        }
+      }
+
+      return { anyHit, sameShiftType, boxHits };
+    }
+
+    /* =====================================================================
+       6. RENDERING
+       ===================================================================== */
+    function renderAll() {
+      renderTodayStrip();
+      renderCalendar();
+      updateSyncIndicator();
+    }
+
+    function renderTodayStrip() {
+      const todayIso = getTodayIso();
+      const day = getEffectiveDay(todayIso);
+      const [y, m, d] = todayIso.split('-').map(Number);
+      const datePretty = `${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[day.dow]}`;
+
+      const abcHtml = day.isSunday
+        ? `<div class="kpi-value">Pazar Tatili</div><div class="kpi-meta">Tüm Paket Basım ekipleri izinli</div>`
+        : day.isSaturday
+          ? `<div class="kpi-value">${escapeHtml(day.abcDay)}</div><div class="kpi-meta"><span class="shift-box shift-sat" style="padding:2px 7px;">Cumartesi Nöbeti</span></div>`
+          : `<div class="kpi-value" style="font-size:1rem;">☀ Gündüz: ${escapeHtml(day.abcDay)}</div><div class="kpi-meta"><span style="padding:2px 7px;border-radius:5px;background:#162447;color:#FFFFFF;font-weight:600;">☾ Gece: ${escapeHtml(day.abcNight)}</span></div>`;
+
+      const r12Html = day.isSunday
+        ? `<div class="kpi-value">Pazar Tatili</div><div class="kpi-meta">Kontrol Takip ekipleri izinli</div>`
+        : day.isSaturday
+          ? `<div class="kpi-value">${escapeHtml(day.r1)}</div><div class="kpi-meta"><span class="shift-box shift-sat" style="padding:2px 7px;">Cumartesi Nöbeti (${day.satSubId ? 'R' + day.satSubId : 'Manuel'})</span></div>`
+          : `<div class="kpi-value" style="font-size:1rem;">☀ ${day.rDayGroupLabel} Gündüz: ${escapeHtml(day.r1)}</div><div class="kpi-meta"><span style="padding:2px 7px;border-radius:5px;background:#162447;color:#FFFFFF;font-weight:600;">☾ ${day.rNightGroupLabel} Gece: ${escapeHtml(day.r2)}</span></div>`;
+
+      const todayHoliday = getOfficialHoliday(todayIso);
+      const todayStatusHtml = todayHoliday
+        ? `<span style="color:${todayHoliday.type === 'full' ? 'var(--hol-accent)' : 'var(--half-accent)'};font-weight:700;">${todayHoliday.type === 'full' ? '★' : '◐'} ${escapeHtml(todayHoliday.name)}</span>`
+        : (day.note ? `<span style="font-weight:600;">● ${escapeHtml(day.note)}</span>` : 'Aktif vardiya günü');
+
+      document.getElementById('todayStrip').innerHTML = `
+        <div class="card kpi-card">
+          <div class="kpi-label"><span>Bugün</span><span>HFT ${day.weekNum}</span></div>
+          <div class="kpi-value">${datePretty}</div>
+          <div class="kpi-meta">${todayStatusHtml}</div>
+        </div>
+        <div class="card kpi-card kpi-abc">
+          <div class="kpi-label"><span>Paket Basım (ABC)</span><span>3 Haftalık Döngü</span></div>
+          ${abcHtml}
+        </div>
+        <div class="card kpi-card kpi-r12">
+          <div class="kpi-label"><span>Kontrol Takip (R1 / R2)</span><span>2+4 Haftalık Döngü</span></div>
+          ${r12Html}
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const year = state.viewYear;
+      const month = state.viewMonth;
+      document.getElementById('monthLabel').textContent = `${MONTHS_TR[month].toUpperCase()} ${year}`;
+      document.getElementById('monthJumpInput').value = `${year}-${String(month + 1).padStart(2, '0')}`;
+      const holBtnLbl = document.getElementById('btnHolidaysLabel');
+      if (holBtnLbl) holBtnLbl.textContent = `Tatiller (${year})`;
+
+      const selectedArr = [];
+      const todayIso = getTodayIso();
+
+      if (state.viewMode === 'month') {
+        renderMonthGrid(year, month, selectedArr, todayIso);
+      } else {
+        renderWeeklyList(year, month, selectedArr, todayIso);
+      }
+    }
+
+    function renderMonthGrid(year, month, selectedArr, todayIso) {
+      const firstDayUtc = Date.UTC(year, month, 1);
+      const lastDayUtc = Date.UTC(year, month + 1, 0);
+      const todayMonUtc = getMondayUtc(parseIsoUtc(todayIso));
+
+      let curMonUtc = getMondayUtc(firstDayUtc);
+      let html = '<div class="hybrid-list">';
+
+      while (curMonUtc <= lastDayUtc) {
+        const monD = new Date(curMonUtc);
+        const monIso = toIsoDate(monD.getUTCFullYear(), monD.getUTCMonth(), monD.getUTCDate());
+        const satD = new Date(curMonUtc + 5 * 86400000);
+        const satIso = toIsoDate(satD.getUTCFullYear(), satD.getUTCMonth(), satD.getUTCDate());
+        const sunD = new Date(curMonUtc + 6 * 86400000);
+        const sunIso = toIsoDate(sunD.getUTCFullYear(), sunD.getUTCMonth(), sunD.getUTCDate());
+
+        const monDay = getEffectiveDay(monIso);
+        const satDay = getEffectiveDay(satIso);
+        const sunDay = getEffectiveDay(sunIso);
+        const isCurrentWeek = curMonUtc === todayMonUtc;
+
+        // Build top 5-day strip (Mon..Fri) — uniform compact single-row height!
+        let stripHtml = '';
+        for (let offset = 0; offset < 5; offset++) {
+          const dd = new Date(curMonUtc + offset * 86400000);
+          const cy = dd.getUTCFullYear();
+          const cm = dd.getUTCMonth();
+          const cd = dd.getUTCDate();
+          const dIso = toIsoDate(cy, cm, cd);
+          const dObj = getEffectiveDay(dIso);
+          const hol = getOfficialHoliday(dIso);
+          const isOther = cm !== month;
+          const isToday = dIso === todayIso;
+          const shortMonth = MONTHS_TR[cm].slice(0, 3);
+          const pillCls = ['hybrid-day-pill'];
+          if (isOther) pillCls.push('other-month');
+          if (hol && hol.type === 'full') pillCls.push('is-holiday');
+          else if (hol && hol.type === 'half') pillCls.push('is-halfday');
+          if (isToday) pillCls.push('is-today');
+
+          const tooltipParts = [];
+          if (hol) tooltipParts.push(hol.name);
+          if (dObj.note) tooltipParts.push(`Not: ${dObj.note}`);
+          if (dObj.isOverridden) tooltipParts.push('Manuel vardiya düzenlemesi');
+          const tooltipAttr = tooltipParts.length ? `title="${escapeHtml(tooltipParts.join(' · '))}"` : '';
+
+          const markersHtml = [
+            hol ? (hol.type === 'full' ? '<span class="marker-hol">★</span>' : '<span class="marker-half">◐</span>') : '',
+            dObj.note ? '<span class="marker-note"></span>' : '',
+            dObj.isOverridden ? '<span class="override-dot">✎</span>' : ''
+          ].filter(Boolean).join('');
+
+          stripHtml += `
+            <div class="${pillCls.join(' ')}" data-edit-iso="${dIso}" ${tooltipAttr}>
+              <div class="hybrid-day-pill-top">
+                <span class="hybrid-day-date">
+                  ${cd} ${shortMonth}${isToday ? ' <span class="today-pill" style="vertical-align:middle;">Bugün</span>' : ''}${markersHtml ? `<span class="day-markers">${markersHtml}</span>` : ''}
+                </span>
+                <span class="hybrid-day-dow">
+                  ${offset === 0 ? `<span class="week-badge">HFT ${monDay.weekNum}</span>` : DAYS_SHORT_TR[offset]}
+                </span>
+              </div>
+            </div>
+          `;
+        }
+
+        const satMonthShort = MONTHS_TR[satD.getUTCMonth()].slice(0, 3);
+        const sunMonthShort = MONTHS_TR[sunD.getUTCMonth()].slice(0, 3);
+        const satHol = getOfficialHoliday(satIso);
+        const sunHol = getOfficialHoliday(sunIso);
+        const satTip = [satHol?.name, satDay.note ? `Not: ${satDay.note}` : ''].filter(Boolean).join(' · ');
+        const sunTip = [sunHol?.name, sunDay.note ? `Not: ${sunDay.note}` : ''].filter(Boolean).join(' · ');
+
+        html += `
+          <div class="hybrid-week ${isCurrentWeek ? 'is-current-week' : ''}">
+            <div class="hybrid-main">
+              <div class="hybrid-days-strip">${stripHtml}</div>
+
+              <!-- GÜNDÜZ BANDI (Açık Sarı) -->
+              <div class="hybrid-band hybrid-band-day" data-edit-iso="${monIso}" title="Hafta içi gündüz vardiyasını düzenle">
+                <div class="hybrid-band-col">
+                  <span class="hybrid-band-badge">☀ Gündüz · ABC</span>
+                  <div class="hybrid-band-names">${escapeHtml(monDay.abcDay)}</div>
+                </div>
+                <div class="hybrid-band-col">
+                  <span class="hybrid-band-badge">☀ Gündüz · ${monDay.rDayGroupLabel} Grubu</span>
+                  <div class="hybrid-band-names">${escapeHtml(monDay.r1)}</div>
+                </div>
+              </div>
+
+              <!-- GECE BANDI (Koyu Lacivert) -->
+              <div class="hybrid-band hybrid-band-night" data-edit-iso="${monIso}" title="Hafta içi gece vardiyasını düzenle">
+                <div class="hybrid-band-col">
+                  <span class="hybrid-band-badge">☾ Gece · ABC</span>
+                  <div class="hybrid-band-names">${escapeHtml(monDay.abcNight)}</div>
+                </div>
+                <div class="hybrid-band-col">
+                  <span class="hybrid-band-badge">☾ Gece · ${monDay.rNightGroupLabel} Grubu</span>
+                  <div class="hybrid-band-names">${escapeHtml(monDay.r2)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CUMARTESİ NÖBETİ -->
+            <div class="hybrid-sat ${satIso === todayIso ? 'is-today' : ''} ${satHol ? 'is-holiday' : ''}" data-edit-iso="${satIso}" ${satTip ? `title="${escapeHtml(satTip)}"` : ''}>
+              <div class="hybrid-sat-head">
+                <span>
+                  ${satD.getUTCDate()} ${satMonthShort} · Cmt
+                  ${satHol ? (satHol.type === 'full' ? '<span class="marker-hol" style="margin-left:4px;">★</span>' : '<span class="marker-half" style="margin-left:4px;">◐</span>') : ''}
+                  ${satDay.note ? '<span class="marker-note" style="margin-left:4px;"></span>' : ''}
+                </span>
+                ${satIso === todayIso ? '<span class="today-pill">Bugün</span>' : (satDay.isOverridden ? '<span class="override-dot">✎</span>' : '')}
+              </div>
+              <div class="hybrid-sat-item">
+                <div class="hybrid-sat-item-lbl">ABC Nöbeti</div>
+                <div class="hybrid-sat-item-val">${escapeHtml(satDay.abcDay)}</div>
+              </div>
+              <div class="hybrid-sat-item">
+                <div class="hybrid-sat-item-lbl">Kontrol Takip (${satDay.satSubId ? 'R' + satDay.satSubId : 'Manuel'})</div>
+                <div class="hybrid-sat-item-val">${escapeHtml(satDay.r1)}</div>
+              </div>
+            </div>
+
+            <!-- PAZAR TATİLİ -->
+            <div class="hybrid-sun ${sunIso === todayIso ? 'is-today' : ''} ${sunHol ? 'is-holiday' : ''}" data-edit-iso="${sunIso}" ${sunTip ? `title="${escapeHtml(sunTip)}"` : ''}>
+              <span class="hybrid-sun-date">${sunD.getUTCDate()} ${sunMonthShort}</span>
+              <span>Paz</span>
+              ${sunIso === todayIso ? '<span class="today-pill">Bugün</span>' : '<span style="margin-top:2px;font-weight:600;">Tatil</span>'}
+              ${(sunHol || sunDay.note) ? `<span class="day-markers" style="margin:3px 0 0;">${sunHol ? (sunHol.type === 'full' ? '<span class="marker-hol">★</span>' : '<span class="marker-half">◐</span>') : ''}${sunDay.note ? '<span class="marker-note"></span>' : ''}</span>` : ''}
+            </div>
+          </div>
+        `;
+
+        curMonUtc += 7 * 86400000;
+      }
+
+      html += '</div>';
+      const container = document.getElementById('calendarContainer');
+      container.innerHTML = html;
+      container.querySelectorAll('[data-edit-iso]').forEach(el => {
+        el.addEventListener('click', () => openDayModal(el.getAttribute('data-edit-iso')));
+      });
+    }
+
+    function renderWeeklyList(year, month, selectedArr, todayIso) {
+      const firstDayUtc = Date.UTC(year, month, 1);
+      const lastDayUtc = Date.UTC(year, month + 1, 0);
+      const todayMonUtc = getMondayUtc(parseIsoUtc(todayIso));
+
+      let curMonUtc = getMondayUtc(firstDayUtc);
+      let rowsHtml = '';
+
+      while (curMonUtc <= lastDayUtc) {
+        const monD = new Date(curMonUtc);
+        const satD = new Date(curMonUtc + 5 * 86400000);
+        const monIso = toIsoDate(monD.getUTCFullYear(), monD.getUTCMonth(), monD.getUTCDate());
+        const satIso = toIsoDate(satD.getUTCFullYear(), satD.getUTCMonth(), satD.getUTCDate());
+
+        const monDay = getEffectiveDay(monIso);
+        const satDay = getEffectiveDay(satIso);
+        const isCurrent = curMonUtc === todayMonUtc;
+
+        const weekNotes = [];
+        for (let offset = 0; offset < 7; offset++) {
+          const dd = new Date(curMonUtc + offset * 86400000);
+          const iso = toIsoDate(dd.getUTCFullYear(), dd.getUTCMonth(), dd.getUTCDate());
+          if (state.notes[iso]) {
+            weekNotes.push(`${dd.getUTCDate()} ${MONTHS_TR[dd.getUTCMonth()].slice(0, 3)}: ${state.notes[iso]}`);
+          }
+        }
+
+        const rangeStr = `${monD.getUTCDate()} ${MONTHS_TR[monD.getUTCMonth()].slice(0, 3)} – ${satD.getUTCDate()} ${MONTHS_TR[satD.getUTCMonth()].slice(0, 3)}`;
+
+        rowsHtml += `
+          <tr class="${isCurrent ? 'is-current-week' : ''}">
+            <td style="white-space:nowrap;cursor:pointer;" data-edit-iso="${monIso}">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span class="week-badge">HFT ${monDay.weekNum}</span>
+                ${isCurrent ? '<span class="today-pill">Bu Hafta</span>' : ''}
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;font-weight:600;">${rangeStr}</div>
+              ${weekNotes.length ? `<div class="day-note" style="margin-top:6px;white-space:normal;">${escapeHtml(weekNotes.join(' • '))}</div>` : ''}
+            </td>
+            <td class="td-day" style="cursor:pointer;" data-edit-iso="${monIso}">${escapeHtml(monDay.abcDay)}</td>
+            <td class="td-day" style="cursor:pointer;" data-edit-iso="${monIso}">
+              <div style="font-size:0.68rem;opacity:0.75;text-transform:uppercase;">${monDay.rDayGroupLabel} Grubu</div>
+              ${escapeHtml(monDay.r1)}
+            </td>
+            <td class="td-night" style="cursor:pointer;" data-edit-iso="${monIso}">${escapeHtml(monDay.abcNight)}</td>
+            <td class="td-night" style="cursor:pointer;" data-edit-iso="${monIso}">
+              <div style="font-size:0.68rem;opacity:0.75;text-transform:uppercase;">${monDay.rNightGroupLabel} Grubu</div>
+              ${escapeHtml(monDay.r2)}
+            </td>
+            <td class="td-sat" style="cursor:pointer;" data-edit-iso="${satIso}">
+              <div><strong>ABC:</strong> ${escapeHtml(satDay.abcDay)}</div>
+              <div style="margin-top:4px;"><strong>${satDay.satSubId ? 'R' + satDay.satSubId : 'KT'}:</strong> ${escapeHtml(satDay.r1)}</div>
+            </td>
+          </tr>
+        `;
+        curMonUtc += 7 * 86400000;
+      }
+
+      const container = document.getElementById('calendarContainer');
+      container.innerHTML = `
+        <div class="excel-table-wrap">
+          <table class="excel-table">
+            <thead>
+              <tr>
+                <th>Hafta</th>
+                <th>☀ ABC Gündüz</th>
+                <th>☀ Kontrol Takip Gündüz</th>
+                <th class="th-night">☾ ABC Gece</th>
+                <th class="th-night">☾ Kontrol Takip Gece</th>
+                <th class="th-sat">Cumartesi Nöbeti</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      container.querySelectorAll('[data-edit-iso]').forEach(el => {
+        el.addEventListener('click', () => openDayModal(el.getAttribute('data-edit-iso')));
+      });
+    }
+
+    /* =====================================================================
+       7. DAY DETAIL & OVERRIDE MODAL
+       ===================================================================== */
+    function openDayModal(iso) {
+      state.editingIso = iso;
+      const day = getEffectiveDay(iso);
+      const auto = computeAutoDay(iso);
+      const [y, m, d] = iso.split('-').map(Number);
+
+      const hol = getOfficialHoliday(iso);
+      const holBanner = document.getElementById('dayHolidayBanner');
+      if (hol) {
+        holBanner.className = `holiday-modal-banner visible ${hol.type === 'half' ? 'is-half' : ''}`;
+        holBanner.innerHTML = `<span>${hol.type === 'full' ? '★' : '◐'}</span><span>${escapeHtml(hol.name)}</span>`;
+      } else {
+        holBanner.className = 'holiday-modal-banner';
+        holBanner.innerHTML = '';
+      }
+
+      document.getElementById('dayModalTitle').textContent = `${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[day.dow]} (HFT ${day.weekNum})`;
+      document.getElementById('editDayNote').value = day.note || '';
+      document.getElementById('btnDeleteNote').style.display = day.note ? 'inline-flex' : 'none';
+      openModal('dayModal');
+    }
+
+    function saveDayModal() {
+      const iso = state.editingIso;
+      if (!iso) return;
+      const note = document.getElementById('editDayNote').value.trim();
+
+      if (note) state.notes[iso] = note;
+      else delete state.notes[iso];
+
+      persistState(note ? 'Not kaydedildi' : 'Not temizlendi');
+      closeModal('dayModal');
+      renderAll();
+    }
+
+    function deleteDayNote() {
+      const iso = state.editingIso;
+      if (!iso) return;
+      delete state.notes[iso];
+      persistState('Not silindi');
+      closeModal('dayModal');
+      renderAll();
+    }
+
+    /* =====================================================================
+       7b. OFFICIAL HOLIDAYS LIST MODAL
+       ===================================================================== */
+    let holidaysModalYear = new Date().getFullYear();
+
+    function getYearHolidaysList(year) {
+      const list = [];
+      const startUtc = Date.UTC(year, 0, 1);
+      const endUtc = Date.UTC(year, 11, 31);
+      for (let t = startUtc; t <= endUtc; t += 86400000) {
+        const d = new Date(t);
+        const iso = toIsoDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+        const hol = getOfficialHoliday(iso);
+        if (hol) {
+          list.push({
+            iso,
+            month: d.getUTCMonth(),
+            day: d.getUTCDate(),
+            dow: d.getUTCDay(),
+            name: hol.name,
+            type: hol.type
+          });
+        }
+      }
+      return list;
+    }
+
+    function renderHolidaysModal(year) {
+      holidaysModalYear = year;
+      const list = getYearHolidaysList(year);
+      const todayIso = getTodayIso();
+      const fullCount = list.filter(x => x.type === 'full').length;
+      const halfCount = list.filter(x => x.type === 'half').length;
+
+      document.getElementById('holidaysModalTitle').textContent = `${year} Resmi & Dini Tatiller`;
+      document.getElementById('holidaysYearLabel').textContent = year;
+      document.getElementById('holidaysYearSummary').textContent = `${fullCount} Tam Gün · ${halfCount} Yarım Gün (Arife)`;
+
+      const container = document.getElementById('holidaysListContainer');
+      container.innerHTML = list.map(item => {
+        const eff = getEffectiveDay(item.iso);
+        const isPast = item.iso < todayIso;
+        let shiftHint = '';
+        if (eff.isSunday) {
+          shiftHint = 'Pazar Tatili';
+        } else if (eff.isSaturday) {
+          shiftHint = `Cmt Nöbeti · ABC: ${eff.abcDay} | R${eff.satSubId}: ${eff.r1}`;
+        } else {
+          shiftHint = `☾ Gece · ABC: ${eff.abcNight} | ${eff.rNightGroupLabel}: ${eff.r2}`;
+        }
+
+        return `
+          <div class="holiday-row ${isPast ? 'is-past' : ''}" data-jump-ym="${year}:${item.month}">
+            <div class="holiday-date-pill ${item.type === 'half' ? 'is-half' : ''}">
+              <div class="holiday-date-main">${item.day} ${MONTHS_TR[item.month].slice(0, 3)}</div>
+              <div class="holiday-date-dow">${DAYS_TR[item.dow]}</div>
+            </div>
+            <div class="holiday-info">
+              <div class="holiday-name">${item.type === 'full' ? '★' : '◐'} ${escapeHtml(item.name)}</div>
+              <div class="holiday-meta">${escapeHtml(shiftHint)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-jump-ym]').forEach(row => {
+        row.addEventListener('click', () => {
+          const [y, m] = row.getAttribute('data-jump-ym').split(':').map(Number);
+          state.viewYear = y;
+          state.viewMonth = m;
+          closeModal('holidaysModal');
+          renderCalendar();
+        });
+      });
+    }
+
+    /* =====================================================================
+       8. TEAM & PERSONNEL MANAGEMENT MODAL (Cross-Unit Transfer + Directory)
+       ===================================================================== */
+    function ensurePool() {
+      if (!Array.isArray(state.config.pool)) state.config.pool = [];
+    }
+
+    function getAllRosterSlots() {
+      ensurePool();
+      const slots = [];
+      state.config.abcTeams.forEach((t, idx) => {
+        slots.push({
+          key: `abc:${idx}`,
+          unit: 'Paket Basım (ABC)',
+          label: `${t.label} (${t.id})`,
+          shortLabel: `ABC · ${t.label}`,
+          members: t.members
+        });
+      });
+      state.config.rSubgroups.forEach((sg, idx) => {
+        slots.push({
+          key: `r:${idx}`,
+          unit: 'Kontrol Takip (R1/R2)',
+          label: sg.label,
+          shortLabel: `R${sg.id} · Grup ${sg.group}`,
+          members: sg.members
+        });
+      });
+      slots.push({
+        key: 'pool:0',
+        unit: 'Diğer',
+        label: 'Havuz (Vardiya Dışı / Ayrılan)',
+        shortLabel: 'Havuz (Vardiya Dışı)',
+        members: state.config.pool
+      });
+      return slots;
+    }
+
+    function getSlotMembersArray(slotKey) {
+      ensurePool();
+      const [type, idxStr] = slotKey.split(':');
+      const idx = Number(idxStr);
+      if (type === 'abc') return state.config.abcTeams[idx]?.members;
+      if (type === 'r') return state.config.rSubgroups[idx]?.members;
+      if (type === 'pool') return state.config.pool;
+      return null;
+    }
+
+    function getSlotLabel(slotKey) {
+      const slot = getAllRosterSlots().find(s => s.key === slotKey);
+      return slot ? slot.shortLabel : slotKey;
+    }
+
+    function buildTransferOptionsHtml(currentKey) {
+      const abcOpts = state.config.abcTeams.map((t, i) =>
+        `<option value="abc:${i}" ${currentKey === `abc:${i}` ? 'selected' : ''}>${escapeHtml(t.label)} (${t.id})</option>`
+      ).join('');
+      const rOpts = state.config.rSubgroups.map((sg, i) =>
+        `<option value="r:${i}" ${currentKey === `r:${i}` ? 'selected' : ''}>Grup ${sg.id} (Ana Grup ${sg.group})</option>`
+      ).join('');
+      const poolOpt = `<option value="pool:0" ${currentKey === 'pool:0' ? 'selected' : ''}>Havuz (Vardiya Dışı)</option>`;
+      return `
+        <optgroup label="Paket Basım (ABC)">${abcOpts}</optgroup>
+        <optgroup label="Kontrol Takip (R1 &amp; R2)">${rOpts}</optgroup>
+        <optgroup label="Diğer">${poolOpt}</optgroup>
+      `;
+    }
+
+    function transferPerson(fromKey, memberIdx, toKey) {
+      if (fromKey === toKey) return;
+      const fromArr = getSlotMembersArray(fromKey);
+      const toArr = getSlotMembersArray(toKey);
+      if (!fromArr || !toArr || memberIdx < 0 || memberIdx >= fromArr.length) return;
+      const [person] = fromArr.splice(memberIdx, 1);
+      toArr.push(person);
+      persistState(`${person} → ${getSlotLabel(toKey)}`);
+      renderTeamModal();
+      renderAll();
+    }
+
+    function renamePerson(slotKey, memberIdx) {
+      const arr = getSlotMembersArray(slotKey);
+      if (!arr || memberIdx < 0 || memberIdx >= arr.length) return;
+      const oldName = arr[memberIdx];
+      const nextName = prompt('Yeni ad soyad:', oldName);
+      if (nextName === null) return;
+      const trimmed = nextName.trim();
+      if (!trimmed || trimmed === oldName) return;
+      arr[memberIdx] = trimmed;
+      if (state.selectedPeople.has(oldName)) {
+        state.selectedPeople.delete(oldName);
+        state.selectedPeople.add(trimmed);
+      }
+      persistState(`${oldName} → ${trimmed}`);
+      renderTeamModal();
+      renderAll();
+    }
+
+    function deletePerson(slotKey, memberIdx) {
+      const arr = getSlotMembersArray(slotKey);
+      if (!arr || memberIdx < 0 || memberIdx >= arr.length) return;
+      const name = arr[memberIdx];
+      if (!confirm(`"${name}" listeden kalıcı olarak silinsin mi? (Sadece vardiyadan çıkarmak için Havuz'a da taşıyabilirsiniz.)`)) return;
+      arr.splice(memberIdx, 1);
+      state.selectedPeople.delete(name);
+      persistState(`${name} silindi`);
+      renderTeamModal();
+      renderAll();
+    }
+
+    function bindRosterRowActions(container) {
+      container.querySelectorAll('[data-transfer]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const [slotKey, idxStr] = sel.getAttribute('data-transfer').split('|');
+          transferPerson(slotKey, Number(idxStr), sel.value);
+        });
+      });
+      container.querySelectorAll('[data-rename]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [slotKey, idxStr] = btn.getAttribute('data-rename').split('|');
+          renamePerson(slotKey, Number(idxStr));
+        });
+      });
+      container.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [slotKey, idxStr] = btn.getAttribute('data-delete').split('|');
+          deletePerson(slotKey, Number(idxStr));
+        });
+      });
+    }
+
+    function renderTeamModal() {
+      ensurePool();
+      const box = document.getElementById('teamModalContent');
+      document.querySelectorAll('[data-team-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-team-tab') === state.activeTeamTab);
+      });
+
+      const renderMemberRow = (slotKey, name, idx) => `
+        <div class="member-row">
+          <span class="member-name">${escapeHtml(name)}</span>
+          <div class="member-actions">
+            <select class="form-select" style="width:auto;max-width:165px;padding:4px 7px;font-size:0.75rem;" title="Başka ekibe / birime transfer et" data-transfer="${slotKey}|${idx}">
+              ${buildTransferOptionsHtml(slotKey)}
+            </select>
+            <button type="button" class="icon-mini-btn" title="İsmi Düzenle" data-rename="${slotKey}|${idx}">✎</button>
+            <button type="button" class="icon-mini-btn del" title="Listeden Sil" data-delete="${slotKey}|${idx}">&times;</button>
+          </div>
+        </div>
+      `;
+
+      if (state.activeTeamTab === 'board') {
+        const abcCount = state.config.abcTeams.reduce((s, t) => s + t.members.length, 0);
+        const rCount = state.config.rSubgroups.reduce((s, g) => s + g.members.length, 0);
+
+        box.innerHTML = `
+          <div class="quick-add-bar">
+            <input type="text" class="form-input" id="quickAddName" placeholder="Yeni personel adı soyadı...">
+            <select class="form-select" id="quickAddSlot">
+              ${buildTransferOptionsHtml('abc:0')}
+            </select>
+            <button type="button" class="btn btn-primary" id="btnQuickAdd">+ Personel Ekle</button>
+          </div>
+
+          <div class="info-box">
+            Her personelin yanındaki listeden <strong>ekip veya birim değişikliği (transfer)</strong> yapabilir, <strong>✎</strong> ile adını düzeltebilir ya da ayrılan kişiyi <strong>Havuz (Vardiya Dışı)</strong> bölümüne alabilirsiniz.
+          </div>
+
+          <div class="roster-board">
+            <div class="roster-col">
+              <div class="roster-col-title">
+                <span>Paket Basım (ABC)</span>
+                <span class="roster-hint">${abcCount} kişi</span>
+              </div>
+              ${state.config.abcTeams.map((team, tIdx) => `
+                <div class="roster-group">
+                  <div class="roster-group-head">
+                    <span class="roster-group-title">${escapeHtml(team.label)} (${team.id})</span>
+                    <span class="roster-hint">${team.members.length} kişi</span>
+                  </div>
+                  <div class="member-list">
+                    ${team.members.map((m, mIdx) => renderMemberRow(`abc:${tIdx}`, m, mIdx)).join('') || '<div class="roster-hint">Ekip boş</div>'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="roster-col">
+              <div class="roster-col-title">
+                <span>Kontrol Takip (R1 &amp; R2)</span>
+                <span class="roster-hint">${rCount} kişi</span>
+              </div>
+              ${state.config.rSubgroups.map((sg, sIdx) => `
+                <div class="roster-group">
+                  <div class="roster-group-head">
+                    <span class="roster-group-title">${escapeHtml(sg.label)}</span>
+                    <span class="roster-hint">Ana Grup ${sg.group} · ${sg.members.length} kişi</span>
+                  </div>
+                  <div class="member-list">
+                    ${sg.members.map((m, mIdx) => renderMemberRow(`r:${sIdx}`, m, mIdx)).join('') || '<div class="roster-hint">Grup boş</div>'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="roster-group" style="margin-top:4px;border-style:dashed;">
+            <div class="roster-group-head">
+              <span class="roster-group-title">Havuz — Vardiya Dışı / Başka Birime Geçenler</span>
+              <span class="roster-hint">${state.config.pool.length} kişi</span>
+            </div>
+            <div class="member-list">
+              ${state.config.pool.map((m, mIdx) => renderMemberRow('pool:0', m, mIdx)).join('') || '<div class="roster-hint">Vardiya dışında bekleyen kişi yok. Ayrılan veya geçici olarak vardiyadan çıkan kişileri buradan takip edebilirsiniz.</div>'}
+            </div>
+          </div>
+        `;
+
+        const doQuickAdd = () => {
+          const inp = document.getElementById('quickAddName');
+          const slotKey = document.getElementById('quickAddSlot').value;
+          const name = inp.value.trim();
+          if (!name) return;
+          const arr = getSlotMembersArray(slotKey);
+          if (!arr) return;
+          arr.push(name);
+          persistState(`${name} → ${getSlotLabel(slotKey)} eklendi`);
+          renderTeamModal();
+          renderAll();
+        };
+
+        document.getElementById('btnQuickAdd').addEventListener('click', doQuickAdd);
+        document.getElementById('quickAddName').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); doQuickAdd(); }
+        });
+
+        bindRosterRowActions(box);
+      } else if (state.activeTeamTab === 'directory') {
+        const allPeople = [];
+        getAllRosterSlots().forEach(slot => {
+          slot.members.forEach((name, idx) => {
+            allPeople.push({ name, slotKey: slot.key, unit: slot.unit, idx });
+          });
+        });
+        const q = (state.directorySearch || '').trim().toLocaleLowerCase('tr-TR');
+        const filtered = q ? allPeople.filter(p => p.name.toLocaleLowerCase('tr-TR').includes(q) || p.unit.toLocaleLowerCase('tr-TR').includes(q)) : allPeople;
+
+        box.innerHTML = `
+          <div class="quick-add-bar">
+            <input type="search" class="form-input" id="dirSearchInput" placeholder="Personel veya birim ara..." value="${escapeHtml(state.directorySearch)}">
+            <span class="roster-hint">Toplam ${allPeople.length} personel</span>
+          </div>
+          <div class="member-list">
+            ${filtered.map(p => `
+              <div class="member-row">
+                <div style="flex:1;min-width:140px;">
+                  <div class="member-name">${escapeHtml(p.name)}</div>
+                  <div class="roster-hint">${escapeHtml(p.unit)}</div>
+                </div>
+                <div class="member-actions">
+                  <select class="form-select" style="width:auto;max-width:190px;padding:4px 8px;font-size:0.78rem;" data-transfer="${p.slotKey}|${p.idx}">
+                    ${buildTransferOptionsHtml(p.slotKey)}
+                  </select>
+                  <button type="button" class="icon-mini-btn" title="İsmi Düzenle" data-rename="${p.slotKey}|${p.idx}">✎</button>
+                  <button type="button" class="icon-mini-btn del" title="Listeden Sil" data-delete="${p.slotKey}|${p.idx}">&times;</button>
+                </div>
+              </div>
+            `).join('') || '<div class="roster-hint" style="padding:12px;text-align:center;">Eşleşen personel bulunamadı.</div>'}
+          </div>
+        `;
+
+        const searchEl = document.getElementById('dirSearchInput');
+        searchEl.addEventListener('input', e => {
+          state.directorySearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderTeamModal();
+          const newInp = document.getElementById('dirSearchInput');
+          if (newInp) { newInp.focus(); newInp.setSelectionRange(pos, pos); }
+        });
+
+        bindRosterRowActions(box);
+      } else {
+        box.innerHTML = `
+          <div class="info-box">
+            <strong>Referans Başlangıç Haftası:</strong> Takvim döngülerinin sıfır noktasıdır. Varsayılan tarih <b>2026-01-26</b> (HFT 5) olup Excel'deki güncel plana tam uyumludur.
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="anchorMondayInput">Referans Pazartesi Tarihi</label>
+              <input type="date" class="form-input" id="anchorMondayInput" value="${escapeHtml(state.config.anchorMonday)}">
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="btnSaveAnchor">Referans Tarihini Kaydet</button>
+            </div>
+          </div>
+
+          <div class="roster-group" style="margin-top:6px;">
+            <div class="roster-group-title">Ekip &amp; Grup İsimlerini Özelleştir</div>
+            <div class="form-grid">
+              ${state.config.abcTeams.map((t, i) => `
+                <div class="form-group">
+                  <label class="form-label">ABC ${t.id} Ekibi Adı</label>
+                  <input type="text" class="form-input" data-rename-abc-team="${i}" value="${escapeHtml(t.label)}">
+                </div>
+              `).join('')}
+              ${state.config.rSubgroups.map((sg, i) => `
+                <div class="form-group">
+                  <label class="form-label">R1/R2 Grup ${sg.id} Adı</label>
+                  <input type="text" class="form-input" data-rename-r-team="${i}" value="${escapeHtml(sg.label)}">
+                </div>
+              `).join('')}
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveTeamLabels">Ekip Adlarını Kaydet</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btnSaveAnchor').addEventListener('click', () => {
+          const val = document.getElementById('anchorMondayInput').value;
+          if (!val) return;
+          state.config.anchorMonday = val;
+          persistState('Referans haftası güncellendi');
+          renderAll();
+        });
+
+        document.getElementById('btnSaveTeamLabels').addEventListener('click', () => {
+          box.querySelectorAll('[data-rename-abc-team]').forEach(inp => {
+            const idx = Number(inp.getAttribute('data-rename-abc-team'));
+            const val = inp.value.trim();
+            if (val) state.config.abcTeams[idx].label = val;
+          });
+          box.querySelectorAll('[data-rename-r-team]').forEach(inp => {
+            const idx = Number(inp.getAttribute('data-rename-r-team'));
+            const val = inp.value.trim();
+            if (val) state.config.rSubgroups[idx].label = val;
+          });
+          persistState('Ekip adları güncellendi');
+          renderAll();
+        });
+      }
+    }
+
+    /* =====================================================================
+       9. PERSISTENCE (LocalStorage + Google Apps Script Sync)
+       ===================================================================== */
+    function getPayload() {
+      return {
+        config: state.config,
+        overrides: state.overrides,
+        notes: state.notes
+      };
+    }
+
+    function applyRemoteState(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      if (remote.config && remote.config.abcTeams && remote.config.rSubgroups) {
+        state.config = remote.config;
+      }
+      if (remote.overrides && typeof remote.overrides === 'object') {
+        state.overrides = remote.overrides;
+      }
+      if (remote.notes && typeof remote.notes === 'object') {
+        state.notes = remote.notes;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        applyRemoteState(parsed);
+      } catch (e) {
+        console.warn('Local state load failed:', e);
+      }
+    }
+
+    function persistState(toastMsg) {
+      const payload = getPayload();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+
+      if (state.isGasNative) {
+        google.script.run
+          .withSuccessHandler(() => showToast(toastMsg ? `${toastMsg} (Buluta kaydedildi)` : 'Buluta kaydedildi'))
+          .withFailureHandler(err => showToast(`Yerel kaydedildi, bulut hatası: ${err.message || err}`))
+          .saveAppState(payload);
+      } else if (state.gasUrl) {
+        fetch(state.gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(() => showToast(toastMsg ? `${toastMsg} (Gönderildi)` : 'Gönderildi'))
+          .catch(() => showToast(toastMsg ? `${toastMsg} (Yerel)` : 'Yerel kaydedildi'));
+      } else if (toastMsg) {
+        showToast(toastMsg);
+      }
+    }
+
+    function pullFromCloud(silent = false) {
+      if (state.isGasNative) {
+        google.script.run
+          .withSuccessHandler(remote => {
+            if (remote && (remote.config || remote.overrides || remote.notes)) {
+              applyRemoteState(remote);
+              renderAll();
+              if (!silent) showToast('Google E-Tablodan güncellendi');
+            }
+          })
+          .withFailureHandler(err => {
+            if (!silent) showToast('Bulut okuma hatası: ' + (err.message || err));
+          })
+          .getAppState();
+      } else if (state.gasUrl) {
+        const sep = state.gasUrl.includes('?') ? '&' : '?';
+        fetch(`${state.gasUrl}${sep}action=state`)
+          .then(r => r.json())
+          .then(res => {
+            if (res && res.status === 'ok' && res.state) {
+              applyRemoteState(res.state);
+              renderAll();
+              if (!silent) showToast('Google E-Tablodan güncellendi');
+            }
+          })
+          .catch(() => {
+            if (!silent) showToast('Buluta bağlanılamadı (Yerel veri aktif)');
+          });
+      }
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const desc = document.getElementById('syncStatusDesc');
+      const urlGroup = document.getElementById('gasUrlGroup');
+
+      if (state.isGasNative) {
+        dot.classList.remove('local');
+        label.textContent = 'E-Tablo Bağlı';
+        desc.innerHTML = '<strong>Google Apps Script Ortamı Algılandı:</strong> Yaptığınız tüm ekip, vardiya ve not değişiklikleri otomatik olarak Google E-Tablonuzdaki <code>VardiyaApp_Veri</code> sekmesine kaydedilir ve herkesle paylaşılır.';
+        urlGroup.style.display = 'none';
+      } else if (state.gasUrl) {
+        dot.classList.remove('local');
+        label.textContent = 'Bulut URL Aktif';
+        desc.innerHTML = '<strong>Harici Bağlantı Aktif:</strong> Uygulama yerel tarayıcıda çalışıyor ve girdiğiniz Google Apps Script URL\'si ile eşitleniyor.';
+        urlGroup.style.display = 'flex';
+      } else {
+        dot.classList.add('local');
+        label.textContent = 'Yerel Mod';
+        desc.innerHTML = '<strong>Offline / Yerel Mod:</strong> Değişiklikler bu tarayıcıda (<code>localStorage</code>) saklanır. Ortak kullanım için Google Apps Script olarak dağıtabilir veya aşağıya mevcut Web Uygulaması URL\'nizi girebilirsiniz.';
+        urlGroup.style.display = 'flex';
+      }
+      document.getElementById('gasUrlInput').value = state.gasUrl;
+    }
+
+    /* =====================================================================
+       10. THEME, MODALS & INIT
+       ===================================================================== */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById('btnTheme').textContent = theme === 'dark' ? 'Açık Mod' : 'Koyu Mod';
+      if (ttWave) {
+        ttWave.update(theme === 'dark'
+          ? { color: '#FFFFFF', opacity: 0.18 }
+          : { color: '#C00000', opacity: 0.13 }
+        );
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function initApp() {
+      loadLocalState();
+
+      // Initialize full-page TT wave effect
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      ttWave = initTTWave(document.getElementById('tt-wave-canvas'), savedTheme === 'dark'
+        ? { color: '#FFFFFF', opacity: 0.18, animate: true, speed: 0.28 }
+        : { color: '#C00000', opacity: 0.13, animate: true, speed: 0.28 }
+      );
+      applyTheme(savedTheme);
+
+      // Event bindings
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('btnToday').addEventListener('click', () => {
+        const now = new Date();
+        state.viewYear = now.getFullYear();
+        state.viewMonth = now.getMonth();
+        renderCalendar();
+        showToast('Bugüne gidildi');
+      });
+
+      document.getElementById('btnPrevMonth').addEventListener('click', () => {
+        state.viewMonth--;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById('btnNextMonth').addEventListener('click', () => {
+        state.viewMonth++;
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
+        renderCalendar();
+      });
+
+      document.getElementById('monthJumpInput').addEventListener('change', e => {
+        if (!e.target.value) return;
+        const [y, m] = e.target.value.split('-').map(Number);
+        state.viewYear = y;
+        state.viewMonth = m - 1;
+        renderCalendar();
+      });
+
+      document.getElementById('viewMonthBtn').addEventListener('click', () => {
+        state.viewMode = 'month';
+        document.getElementById('viewMonthBtn').classList.add('active');
+        document.getElementById('viewWeekBtn').classList.remove('active');
+        renderCalendar();
+      });
+
+      document.getElementById('viewWeekBtn').addEventListener('click', () => {
+        state.viewMode = 'week';
+        document.getElementById('viewWeekBtn').classList.add('active');
+        document.getElementById('viewMonthBtn').classList.remove('active');
+        renderCalendar();
+      });
+
+      document.getElementById('btnTeams').addEventListener('click', () => {
+        renderTeamModal();
+        openModal('teamsModal');
+      });
+
+      document.querySelectorAll('[data-team-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTeamTab = btn.getAttribute('data-team-tab');
+          renderTeamModal();
+        });
+      });
+
+      document.getElementById('btnResetConfig').addEventListener('click', () => {
+        if (!confirm('Ekip listesi ve döngü ayarları varsayılan Excel düzenine sıfırlansın mı?')) return;
+        state.config = structuredClone(DEFAULT_CONFIG);
+        state.selectedPeople.clear();
+        persistState('Varsayılanlara sıfırlandı');
+        renderTeamModal();
+        renderAll();
+      });
+
+      document.getElementById('btnSaveDay').addEventListener('click', saveDayModal);
+      document.getElementById('btnDeleteNote').addEventListener('click', deleteDayNote);
+
+      document.getElementById('btnHolidays').addEventListener('click', () => {
+        renderHolidaysModal(state.viewYear);
+        openModal('holidaysModal');
+      });
+
+      document.getElementById('btnHolPrevYear').addEventListener('click', () => renderHolidaysModal(holidaysModalYear - 1));
+      document.getElementById('btnHolNextYear').addEventListener('click', () => renderHolidaysModal(holidaysModalYear + 1));
+
+      document.getElementById('btnSync').addEventListener('click', () => {
+        updateSyncIndicator();
+        openModal('syncModal');
+      });
+
+      document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
+        state.gasUrl = document.getElementById('gasUrlInput').value.trim();
+        localStorage.setItem(GAS_URL_KEY, state.gasUrl);
+        updateSyncIndicator();
+        if (state.gasUrl) pullFromCloud(false);
+        else showToast('Bulut bağlantısı kaldırıldı');
+      });
+
+      document.getElementById('btnPullGas').addEventListener('click', () => pullFromCloud(false));
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(getPayload(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `vardiya-takvimi-yedek-${getTodayIso()}.json`;
+        a.click();
+        showToast('JSON yedeği indirildi');
+      });
+
+      document.getElementById('inputImportJson').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            applyRemoteState(parsed);
+            persistState('Yedek geri yüklendi');
+            renderAll();
+          } catch (err) {
+            showToast('Geçersiz JSON dosyası');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      renderAll();
+      if (state.isGasNative || state.gasUrl) {
+        pullFromCloud(true);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Kişisel Excel ve eski veri dosyalarını dışarıda tut
+*.xlsx
+data.json
