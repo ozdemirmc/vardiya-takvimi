@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tt-vardiya-pwa-v1';
+const CACHE_NAME = 'tt-vardiya-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

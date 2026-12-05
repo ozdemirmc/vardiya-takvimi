@@ -1760,11 +1760,172 @@
       .week-card-body { grid-template-columns: 1fr 1fr; }
     }
 
+    .hide-desktop-dow {
+      display: none;
+    }
+
+    .mobile-week-bar {
+      display: none;
+    }
+
     @media (max-width: 680px) {
-      .hero-inner { padding: 12px 14px; }
-      .main-container { padding: 12px 12px 36px; }
-      .brand-title { font-size: 1.18rem; }
-      .month-label { font-size: 1.18rem; min-width: 150px; }
+      .hide-desktop-dow {
+        display: inline;
+      }
+      .hero-inner {
+        padding: 8px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .brand-emblem {
+        width: 32px;
+        height: 32px;
+        font-size: 0.92rem;
+        border-radius: 8px;
+      }
+      .brand-title {
+        font-size: 1.02rem;
+        white-space: nowrap;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .header-actions {
+        gap: 5px;
+        flex-wrap: nowrap;
+      }
+      .header-actions .btn-header {
+        padding: 6px 8px;
+        font-size: 0.74rem;
+        border-radius: 7px;
+      }
+      .hide-xs {
+        display: none;
+      }
+      .main-container {
+        padding: 10px 10px 32px;
+        gap: 10px;
+      }
+      .today-grid {
+        gap: 8px;
+      }
+      .kpi-card {
+        padding: 10px 12px;
+        gap: 4px;
+      }
+      .kpi-value {
+        font-size: 1rem;
+      }
+      .cal-toolbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .month-nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .month-label {
+        font-size: 1.15rem;
+        min-width: 0;
+      }
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .month-jump {
+        display: none;
+      }
+      .legend-bar {
+        padding: 7px 12px;
+        gap: 8px 12px;
+        font-size: 0.7rem;
+      }
+      .legend-hint {
+        display: none;
+      }
+      .hybrid-list {
+        padding: 10px;
+        gap: 10px;
+      }
+      .hybrid-week {
+        padding: 9px;
+        gap: 7px;
+        border-radius: 12px;
+      }
+      .mobile-week-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .hybrid-days-strip {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+      }
+      .hybrid-day-pill {
+        padding: 5px 2px;
+        align-items: center;
+        text-align: center;
+        border-radius: 8px;
+      }
+      .hybrid-day-pill-top {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 1px;
+      }
+      .hybrid-day-date {
+        font-size: 0.88rem;
+        line-height: 1.1;
+      }
+      .hybrid-day-month-txt,
+      .hybrid-day-pill .week-badge,
+      .hybrid-day-pill .today-pill {
+        display: none;
+      }
+      .hybrid-day-dow {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+      }
+      .hybrid-day-pill.is-today .hybrid-day-date {
+        color: var(--tt-red-primary);
+      }
+      .hybrid-band {
+        padding: 8px 10px;
+        gap: 7px;
+        border-radius: 9px;
+      }
+      .hybrid-band-badge {
+        font-size: 0.64rem;
+        padding: 2px 6px;
+      }
+      .hybrid-band-names {
+        font-size: 0.78rem;
+        line-height: 1.32;
+      }
+      .hybrid-sat {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .hybrid-sat-head {
+        font-size: 0.84rem;
+      }
+      .hybrid-sat-item {
+        padding: 5px 8px;
+        font-size: 0.75rem;
+      }
+      .hybrid-sun {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .hybrid-sun-date {
+        font-size: 0.82rem;
+      }
       .week-card-body { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .filter-row-label { min-width: 100%; }
@@ -1787,14 +1948,14 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="btn btn-header" id="btnInstallApp" type="button" style="display:none;background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.45);">📲 Uygulamayı Yükle</button>
+          <button class="btn btn-header" id="btnInstallApp" type="button" style="display:none;background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.45);" title="Uygulamayı Yükle">📲<span class="hide-xs"> Yükle</span></button>
           <button class="btn btn-header" id="btnToday" type="button">Bugün</button>
-          <button class="btn btn-header" id="btnTeams" type="button">Ekip Yönetimi</button>
-          <button class="btn btn-header" id="btnSync" type="button">
+          <button class="btn btn-header" id="btnTeams" type="button">Ekip<span class="hide-xs"> Yönetimi</span></button>
+          <button class="btn btn-header" id="btnSync" type="button" title="Senkronizasyon & Yedek">
             <span class="sync-dot local" id="syncDot"></span>
-            <span id="syncLabel">Yerel Mod</span>
+            <span id="syncLabel" class="hide-xs">Yerel Mod</span>
           </button>
-          <button class="btn btn-header" id="btnTheme" type="button" title="Tema Değiştir">Koyu Mod</button>
+          <button class="btn btn-header" id="btnTheme" type="button" title="Tema Değiştir">🌙<span class="hide-xs"> Koyu Mod</span></button>
         </div>
       </div>
       <div class="hero-accent-bar"></div>
@@ -1832,7 +1993,7 @@
           <span class="legend-item"><span class="marker-hol">★</span>Resmi / Dini Tatil</span>
           <span class="legend-item"><span class="marker-half">◐</span>Arife (Yarım Gün)</span>
           <span class="legend-item"><span class="marker-note"></span>Özel Not</span>
-          <span class="legend-item" style="margin-left:auto;">Detay ve düzenleme için güne tıklayın</span>
+          <span class="legend-item legend-hint" style="margin-left:auto;">Detay ve düzenleme için güne tıklayın</span>
         </div>
 
         <div id="calendarContainer"></div>
@@ -2527,10 +2688,10 @@
             <div class="${pillCls.join(' ')}" data-edit-iso="${dIso}" ${tooltipAttr}>
               <div class="hybrid-day-pill-top">
                 <span class="hybrid-day-date">
-                  ${cd} ${shortMonth}${isToday ? ' <span class="today-pill" style="vertical-align:middle;">Bugün</span>' : ''}${markersHtml ? `<span class="day-markers">${markersHtml}</span>` : ''}
+                  ${cd}<span class="hybrid-day-month-txt"> ${shortMonth}</span>${isToday ? ' <span class="today-pill" style="vertical-align:middle;">Bugün</span>' : ''}${markersHtml ? `<span class="day-markers">${markersHtml}</span>` : ''}
                 </span>
                 <span class="hybrid-day-dow">
-                  ${offset === 0 ? `<span class="week-badge">HFT ${monDay.weekNum}</span>` : DAYS_SHORT_TR[offset]}
+                  ${offset === 0 ? `<span class="week-badge">HFT ${monDay.weekNum}</span><span class="hide-desktop-dow">${DAYS_SHORT_TR[0]}</span>` : DAYS_SHORT_TR[offset]}
                 </span>
               </div>
             </div>
@@ -2539,6 +2700,7 @@
 
         const satMonthShort = MONTHS_TR[satD.getUTCMonth()].slice(0, 3);
         const sunMonthShort = MONTHS_TR[sunD.getUTCMonth()].slice(0, 3);
+        const monMonthShort = MONTHS_TR[monD.getUTCMonth()].slice(0, 3);
         const satHol = getOfficialHoliday(satIso);
         const sunHol = getOfficialHoliday(sunIso);
         const satTip = [satHol?.name, satDay.note ? `Not: ${satDay.note}` : ''].filter(Boolean).join(' · ');
@@ -2547,6 +2709,10 @@
         html += `
           <div class="hybrid-week ${isCurrentWeek ? 'is-current-week' : ''}">
             <div class="hybrid-main">
+              <div class="mobile-week-bar">
+                <span><span class="week-badge">HFT ${monDay.weekNum}</span> ${monD.getUTCDate()} ${monMonthShort} – ${sunD.getUTCDate()} ${sunMonthShort}</span>
+                ${isCurrentWeek ? '<span class="today-pill">Bu Hafta</span>' : ''}
+              </div>
               <div class="hybrid-days-strip">${stripHtml}</div>
 
               <!-- GÜNDÜZ BANDI (Açık Sarı) -->
@@ -3282,7 +3448,9 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(THEME_KEY, theme);
-      document.getElementById('btnTheme').textContent = theme === 'dark' ? 'Açık Mod' : 'Koyu Mod';
+      document.getElementById('btnTheme').innerHTML = theme === 'dark'
+        ? '☀<span class="hide-xs"> Açık Mod</span>'
+        : '🌙<span class="hide-xs"> Koyu Mod</span>';
       if (ttWave) {
         ttWave.update(theme === 'dark'
           ? { color: '#FFFFFF', opacity: 0.18 }
