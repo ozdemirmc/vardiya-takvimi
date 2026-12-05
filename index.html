@@ -3496,35 +3496,69 @@
       }
     }
 
+    let lastCloudUpdatedAt = null;
+    let lastPullTs = 0;
+
+    function handleRemotePayload(remote, silent) {
+      if (!remote || typeof remote !== 'object') return;
+      const isCloudEmpty = !remote.updatedAt && !remote.config && !remote.notes;
+      if (isCloudEmpty) {
+        // Bulut tamamen boşsa ama bu cihazda önceden eklenmiş not varsa otomatik buluta yükle
+        if (Object.keys(state.notes || {}).length > 0) {
+          persistState(silent ? '' : 'Yerel notlar buluta aktarıldı');
+        }
+        return;
+      }
+
+      if (remote.updatedAt && remote.updatedAt === lastCloudUpdatedAt && silent) {
+        return; // Değişiklik yok, gereksiz yeniden çizim yapma
+      }
+
+      lastCloudUpdatedAt = remote.updatedAt || null;
+      applyRemoteState(remote);
+      renderAll();
+      if (!silent) showToast('Google E-Tablodan güncellendi');
+    }
+
     function pullFromCloud(silent = false) {
+      const now = Date.now();
+      if (silent && now - lastPullTs < 8000) return;
+      lastPullTs = now;
+
       if (state.isGasNative) {
         google.script.run
-          .withSuccessHandler(remote => {
-            if (remote && (remote.config || remote.overrides || remote.notes)) {
-              applyRemoteState(remote);
-              renderAll();
-              if (!silent) showToast('Google E-Tablodan güncellendi');
-            }
-          })
+          .withSuccessHandler(remote => handleRemotePayload(remote, silent))
           .withFailureHandler(err => {
             if (!silent) showToast('Bulut okuma hatası: ' + (err.message || err));
           })
           .getAppState();
       } else if (state.gasUrl) {
         const sep = state.gasUrl.includes('?') ? '&' : '?';
-        fetch(`${state.gasUrl}${sep}action=state`)
+        fetch(`${state.gasUrl}${sep}action=state&_t=${now}`, { cache: 'no-store' })
           .then(r => r.json())
           .then(res => {
             if (res && res.status === 'ok' && res.state) {
-              applyRemoteState(res.state);
-              renderAll();
-              if (!silent) showToast('Google E-Tablodan güncellendi');
+              handleRemotePayload(res.state, silent);
             }
           })
           .catch(() => {
             if (!silent) showToast('Buluta bağlanılamadı (Yerel veri aktif)');
           });
       }
+    }
+
+    function startAutoSync() {
+      if (!state.isGasNative && !state.gasUrl) return;
+      // Sekmeye veya telefon uygulamasına geri dönüldüğünde otomatik çek
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') pullFromCloud(true);
+      });
+      window.addEventListener('focus', () => pullFromCloud(true));
+      window.addEventListener('online', () => pullFromCloud(true));
+      // Açıkken her 30 saniyede bir arka planda sessiz kontrol et
+      setInterval(() => {
+        if (document.visibilityState === 'visible') pullFromCloud(true);
+      }, 30000);
     }
 
     function updateSyncIndicator() {
@@ -3732,6 +3766,7 @@
       renderAll();
       if (state.isGasNative || state.gasUrl) {
         pullFromCloud(true);
+        startAutoSync();
       }
 
       // PWA: Service Worker & Install App Prompt
