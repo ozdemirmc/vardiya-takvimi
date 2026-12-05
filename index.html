@@ -2011,6 +2011,42 @@
     .query-status-sat { background: var(--sat-bg); border: 1px solid var(--sat-border); color: var(--sat-text); }
     .query-status-off { background: var(--bg-card-solid); border: 1px dashed var(--border-strong); color: var(--text-muted); }
 
+    .pub-notes-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pub-note-card {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--tt-soft-violet);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pub-note-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--tt-soft-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .pub-note-text {
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
     .notes-bulk-bar {
       display: flex;
       align-items: center;
@@ -2444,9 +2480,10 @@
       </div>
       <div class="modal-body">
         <div class="holiday-modal-banner" id="dayHolidayBanner"></div>
+        <div id="dayPublicNotesFeed" class="pub-notes-feed"></div>
         <div class="form-group">
-          <label class="form-label" for="editDayNote">🌐 Herkese Açık Not (Ortak — Ekiple Paylaşılır)</label>
-          <textarea class="form-textarea" id="editDayNote" rows="2" placeholder="Örn: Fazla mesai, genel duyuru, ortak iş notu..."></textarea>
+          <label class="form-label" for="editDayNote" id="lblAddPublicNote">🌐 Yeni Ortak Not Ekle</label>
+          <textarea class="form-textarea" id="editDayNote" rows="2" placeholder="Ortak not yazın (adınızla birlikte eklenir)..."></textarea>
         </div>
         <div class="form-group">
           <label class="form-label" for="editPrivateNote">🔒 Özel Not (Sadece Bu Cihazda — Kimse Görmez)</label>
@@ -2454,7 +2491,7 @@
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-danger-ghost" type="button" id="btnDeleteNote" style="margin-right:auto;display:none;">Notları Temizle</button>
+        <button class="btn btn-danger-ghost" type="button" id="btnDeleteNote" style="margin-right:auto;display:none;">Özel Notu Sil</button>
         <button class="btn btn-secondary" type="button" data-close="dayModal">İptal</button>
         <button class="btn btn-primary" type="button" id="btnSaveDay">Kaydet</button>
       </div>
@@ -3492,10 +3529,64 @@
     /* =====================================================================
        7. DAY DETAIL & OVERRIDE MODAL
        ===================================================================== */
+    function parsePublicNoteEntries(raw) {
+      if (!raw || !String(raw).trim()) return [];
+      return String(raw).split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const m = line.match(/^\[([^\]]+)\]:\s*(.*)$/);
+        if (m) return { author: m[1].trim(), text: m[2].trim() };
+        return { author: 'Ekip Notu', text: line };
+      });
+    }
+
+    function serializePublicNoteEntries(entries) {
+      return entries.map(e => `[${e.author}]: ${e.text}`).join('\n');
+    }
+
+    function renderDayPublicNotesFeed(iso) {
+      const feed = document.getElementById('dayPublicNotesFeed');
+      const entries = parsePublicNoteEntries(state.notes[iso] || '');
+      if (!entries.length) {
+        feed.innerHTML = '';
+        return;
+      }
+      feed.innerHTML = `
+        <div class="form-label" style="margin-bottom:2px;">🌐 Bu Gündeki Ortak Notlar (${entries.length})</div>
+        ${entries.map((e, idx) => `
+          <div class="pub-note-card">
+            <div style="min-width:0;flex:1;">
+              <div class="pub-note-author">👤 ${escapeHtml(e.author)}</div>
+              <div class="pub-note-text">${escapeHtml(e.text)}</div>
+            </div>
+            ${state.isAdmin ? `<button type="button" class="icon-mini-btn del" title="Bu ortak notu sil (Admin)" data-del-pub-idx="${idx}">&times;</button>` : ''}
+          </div>
+        `).join('')}
+      `;
+
+      feed.querySelectorAll('[data-del-pub-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-pub-idx'));
+          const cur = parsePublicNoteEntries(state.notes[iso] || '');
+          cur.splice(idx, 1);
+          const nextRaw = serializePublicNoteEntries(cur);
+          if (nextRaw) state.notes[iso] = nextRaw;
+          else delete state.notes[iso];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
+          postToCloud({
+            op: 'upsertNote',
+            iso,
+            text: nextRaw,
+            teamCode: state.teamCode,
+            adminPin: state.adminPin
+          }, 'Ortak not silindi');
+          renderDayPublicNotesFeed(iso);
+          renderAll();
+        });
+      });
+    }
+
     function openDayModal(iso) {
       state.editingIso = iso;
       const day = getEffectiveDay(iso);
-      const auto = computeAutoDay(iso);
       const [y, m, d] = iso.split('-').map(Number);
 
       const hol = getOfficialHoliday(iso);
@@ -3511,22 +3602,33 @@
       }
 
       document.getElementById('dayModalTitle').textContent = `${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[day.dow]} (HFT ${day.weekNum})`;
-      document.getElementById('editDayNote').value = day.note || '';
+      renderDayPublicNotesFeed(iso);
+
+      const lblPub = document.getElementById('lblAddPublicNote');
+      if (state.myProfile) {
+        lblPub.innerHTML = `🌐 Yeni Ortak Not Ekle <span style="color:var(--tt-soft-violet);">(${escapeHtml(state.myProfile)} olarak)</span>`;
+      } else {
+        lblPub.innerHTML = `🌐 Yeni Ortak Not Ekle <button type="button" id="btnInlinePickProfile" style="margin-left:6px;border:none;background:none;color:var(--tt-red-primary);font-weight:700;cursor:pointer;text-decoration:underline;font-size:0.74rem;">Önce Profil Seç</button>`;
+        const pickBtn = document.getElementById('btnInlinePickProfile');
+        if (pickBtn) pickBtn.addEventListener('click', () => { closeModal('dayModal'); openProfileModal(); });
+      }
+
+      document.getElementById('editDayNote').value = '';
       document.getElementById('editPrivateNote').value = day.privateNote || '';
-      document.getElementById('btnDeleteNote').style.display = (day.note || day.privateNote) ? 'inline-flex' : 'none';
+      document.getElementById('btnDeleteNote').style.display = day.privateNote ? 'inline-flex' : 'none';
       openModal('dayModal');
     }
 
     function saveDayModal() {
       const iso = state.editingIso;
       if (!iso) return;
-      const pubNote = document.getElementById('editDayNote').value.trim();
+      const newPubText = document.getElementById('editDayNote').value.trim().replace(/\r?\n/g, ' ');
       const privNote = document.getElementById('editPrivateNote').value.trim();
-      const prevPub = state.notes[iso] || '';
-      const pubChanged = pubNote !== prevPub;
 
-      if (pubChanged && !pubNote && prevPub && !state.isAdmin) {
-        showToast('Ortak notu silmek için Admin girişi gerekir');
+      if (newPubText && !state.myProfile) {
+        showToast('Ortak not eklemek için önce profilinizi seçin');
+        closeModal('dayModal');
+        openProfileModal();
         return;
       }
 
@@ -3534,17 +3636,19 @@
       else delete state.privateNotes[iso];
       localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
 
-      if (pubChanged) {
-        if (pubNote) state.notes[iso] = pubNote;
-        else delete state.notes[iso];
+      if (newPubText) {
+        const entries = parsePublicNoteEntries(state.notes[iso] || '');
+        entries.push({ author: state.myProfile, text: newPubText });
+        const nextRaw = serializePublicNoteEntries(entries);
+        state.notes[iso] = nextRaw;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
         postToCloud({
           op: 'upsertNote',
           iso,
-          text: pubNote,
+          text: nextRaw,
           teamCode: state.teamCode,
           adminPin: state.adminPin
-        }, pubNote ? 'Ortak not kaydedildi' : 'Ortak not silindi');
+        }, 'Ortak not eklendi');
       } else {
         showToast(privNote ? 'Özel not bu cihaza kaydedildi' : 'Özel not temizlendi');
       }
@@ -3556,30 +3660,9 @@
     function deleteDayNote() {
       const iso = state.editingIso;
       if (!iso) return;
-      const hadPub = !!state.notes[iso];
       delete state.privateNotes[iso];
       localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
-
-      if (hadPub) {
-        if (!state.isAdmin) {
-          showToast('Özel not silindi (Ortak notu sadece Admin silebilir)');
-          closeModal('dayModal');
-          renderAll();
-          return;
-        }
-        delete state.notes[iso];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
-        postToCloud({
-          op: 'upsertNote',
-          iso,
-          text: '',
-          teamCode: state.teamCode,
-          adminPin: state.adminPin
-        }, 'Notlar silindi');
-      } else {
-        showToast('Özel not silindi');
-      }
-
+      showToast('Özel not silindi');
       closeModal('dayModal');
       renderAll();
     }
@@ -3682,12 +3765,20 @@
         const [y, m, d] = item.iso.split('-').map(Number);
         const dow = new Date(parseIsoUtc(item.iso)).getUTCDay();
         const checked = state.selectedNoteDates.has(item.iso) ? 'checked' : '';
+        const bodyHtml = isPrivate
+          ? `<div class="notes-row-text">${escapeHtml(item.text)}</div>`
+          : parsePublicNoteEntries(item.text).map(e => `
+              <div style="margin-top:4px;">
+                <span class="pub-note-author">👤 ${escapeHtml(e.author)}</span>
+                <div class="notes-row-text" style="margin-top:0;">${escapeHtml(e.text)}</div>
+              </div>
+            `).join('');
         return `
           <div class="notes-row">
             ${canBulkDelete ? `<input type="checkbox" data-note-chk="${item.iso}" ${checked}>` : ''}
             <div class="notes-row-body" data-note-jump="${item.iso}">
               <div class="notes-row-date">${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[dow]}</div>
-              <div class="notes-row-text">${escapeHtml(item.text)}</div>
+              ${bodyHtml}
             </div>
             <button type="button" class="icon-mini-btn" title="Düzenle" data-note-edit="${item.iso}">✎</button>
           </div>
