@@ -103,6 +103,10 @@
       --half-bg: #FDF5E6;
       --half-border: #D4A14A;
       --half-accent: #8A5A0A;
+      --bridge-bg: #EEF0F4;
+      --bridge-border: #8E95A5;
+      --bridge-accent: #4B5263;
+      --priv-dot: #D97706;
     }
 
     [data-theme="dark"] {
@@ -160,6 +164,10 @@
       --half-bg: rgba(212, 161, 74, 0.2);
       --half-border: #D4A14A;
       --half-accent: #F4CA7A;
+      --bridge-bg: rgba(142, 149, 165, 0.16);
+      --bridge-border: #7A8294;
+      --bridge-accent: #C5CAD6;
+      --priv-dot: #F59E0B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -722,6 +730,11 @@
       border-color: var(--half-border);
     }
 
+    .hybrid-day-pill.is-bridge {
+      background: var(--bridge-bg);
+      border: 1px dashed var(--bridge-border);
+    }
+
     .hybrid-sat.is-holiday, .hybrid-sun.is-holiday {
       box-shadow: inset 0 0 0 2px var(--hol-border);
     }
@@ -747,11 +760,26 @@
       font-weight: 700;
     }
 
+    .marker-bridge {
+      color: var(--bridge-accent);
+      font-size: 0.76rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
     .marker-note {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--tt-soft-violet);
+      display: inline-block;
+    }
+
+    .marker-private {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--priv-dot);
       display: inline-block;
     }
 
@@ -776,6 +804,13 @@
       border-color: var(--half-border);
       background: var(--half-bg);
       color: var(--half-accent);
+    }
+
+    .holiday-modal-banner.is-bridge {
+      border-style: dashed;
+      border-color: var(--bridge-border);
+      background: var(--bridge-bg);
+      color: var(--bridge-accent);
     }
 
     /* Holiday List Modal */
@@ -833,6 +868,12 @@
       background: var(--half-bg);
       border-color: var(--half-border);
       color: var(--half-accent);
+    }
+
+    .holiday-date-pill.is-bridge {
+      background: var(--bridge-bg);
+      border: 1px dashed var(--bridge-border);
+      color: var(--bridge-accent);
     }
 
     .holiday-date-main {
@@ -1990,9 +2031,11 @@
           <span class="legend-item"><span class="legend-swatch" style="background:var(--band-day-bg);border-color:var(--band-day-border);"></span>☀ Gündüz</span>
           <span class="legend-item"><span class="legend-swatch" style="background:var(--band-night-bg);border-color:var(--band-night-border);"></span>☾ Gece</span>
           <span class="legend-item"><span class="legend-swatch" style="background:var(--sat-bg);border-color:var(--sat-border);"></span>Cumartesi Nöbeti</span>
-          <span class="legend-item"><span class="marker-hol">★</span>Resmi / Dini Tatil</span>
-          <span class="legend-item"><span class="marker-half">◐</span>Arife (Yarım Gün)</span>
-          <span class="legend-item"><span class="marker-note"></span>Özel Not</span>
+          <span class="legend-item"><span class="marker-hol">★</span>Resmi Tatil</span>
+          <span class="legend-item"><span class="marker-half">◐</span>Arife</span>
+          <span class="legend-item"><span class="marker-bridge">◇</span>Birleştirme (Yıllık İzin)</span>
+          <span class="legend-item"><span class="marker-note"></span>Ortak Not</span>
+          <span class="legend-item"><span class="marker-private"></span>Özel Not</span>
           <span class="legend-item legend-hint" style="margin-left:auto;">Detay ve düzenleme için güne tıklayın</span>
         </div>
 
@@ -2011,12 +2054,16 @@
       <div class="modal-body">
         <div class="holiday-modal-banner" id="dayHolidayBanner"></div>
         <div class="form-group">
-          <label class="form-label" for="editDayNote">Özel Not / İzin / Fazla Mesai</label>
-          <textarea class="form-textarea" id="editDayNote" rows="3" placeholder="Örn: Yıllık izin, fazla mesai, özel not..."></textarea>
+          <label class="form-label" for="editDayNote">🌐 Herkese Açık Not (Ortak — Ekiple Paylaşılır)</label>
+          <textarea class="form-textarea" id="editDayNote" rows="2" placeholder="Örn: Fazla mesai, genel duyuru, ortak iş notu..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editPrivateNote">🔒 Özel Not (Sadece Bu Cihazda — Kimse Görmez)</label>
+          <textarea class="form-textarea" id="editPrivateNote" rows="2" placeholder="Örn: Yıllık izin, kişisel plan, hatırlatma..."></textarea>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-danger-ghost" type="button" id="btnDeleteNote" style="margin-right:auto;display:none;">Notu Sil</button>
+        <button class="btn btn-danger-ghost" type="button" id="btnDeleteNote" style="margin-right:auto;display:none;">Notları Temizle</button>
         <button class="btn btn-secondary" type="button" data-close="dayModal">İptal</button>
         <button class="btn btn-primary" type="button" id="btnSaveDay">Kaydet</button>
       </div>
@@ -2319,11 +2366,24 @@
       '2030-04-16': { name: 'Kurban Bayramı 4. Gün', type: 'full' }
     };
 
+    /* Şirket 2027 Tatil Birleştirme & İdari İzin Takvimi */
+    const COMPANY_BRIDGE_DAYS_TR = {
+      '2027-03-08': { name: 'Ramazan Bayramı Arifesi + 0,5 Gün İdari İzin (Tam Gün · 9 Gün Tatil)', type: 'full', overrideBase: true },
+      '2027-03-12': { name: 'Şirket Tatil Birleştirmesi — Yıllık İzin (9 Gün Tatil)', type: 'bridge' },
+      '2027-05-20': { name: 'Şirket Tatil Birleştirmesi — Yıllık İzin (9 Gün Tatil)', type: 'bridge' },
+      '2027-05-21': { name: 'Şirket Tatil Birleştirmesi — Yıllık İzin (9 Gün Tatil)', type: 'bridge' },
+      '2027-07-16': { name: 'Şirket Tatil Birleştirmesi — Yıllık İzin (4 Gün Tatil)', type: 'bridge' },
+      '2027-08-31': { name: 'Şirket Tatil Birleştirmesi — Yıllık İzin (4 Gün Tatil)', type: 'bridge' },
+      '2027-10-28': { name: 'Cumhuriyet Bayramı Arifesi + 0,5 Gün İdari İzin (Tam Gün · 4 Gün Tatil)', type: 'full', overrideBase: true }
+    };
+
     function getOfficialHoliday(iso) {
+      const comp = COMPANY_BRIDGE_DAYS_TR[iso];
+      if (comp && comp.overrideBase) return { name: comp.name, type: comp.type };
       const mmdd = iso.slice(5);
       const fixed = FIXED_HOLIDAYS_TR[mmdd];
       const rel = RELIGIOUS_HOLIDAYS_TR[iso];
-      if (!fixed && !rel) return null;
+      if (!fixed && !rel) return comp ? { name: comp.name, type: comp.type } : null;
       if (fixed && rel) {
         return {
           name: `${fixed.name} & ${rel.name}`,
@@ -2338,6 +2398,7 @@
     const DAYS_SHORT_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
     const STORAGE_KEY = 'tt_vardiya_state_v3';
+    const PRIVATE_NOTES_KEY = 'tt_vardiya_private_notes_v1';
     const THEME_KEY = 'tt_vardiya_theme_v2';
     const GAS_URL_KEY = 'tt_vardiya_gas_url_v2';
 
@@ -2347,7 +2408,8 @@
     const state = {
       config: structuredClone(DEFAULT_CONFIG),
       overrides: {}, // { 'YYYY-MM-DD': { abcDay, abcNight, r1, r2 } }
-      notes: structuredClone(DEFAULT_NOTES),
+      notes: structuredClone(DEFAULT_NOTES), // Ortak (Herkese Açık) Notlar
+      privateNotes: {}, // Sadece bu cihazda kalan Özel Notlar
       viewYear: new Date().getFullYear(),
       viewMonth: new Date().getMonth(), // 0..11
       viewMode: 'month', // 'month' | 'week'
@@ -2486,8 +2548,9 @@
       const auto = computeAutoDay(iso);
       const ov = state.overrides[iso];
       const note = state.notes[iso] || '';
+      const privateNote = state.privateNotes[iso] || '';
       if (!ov) {
-        return { ...auto, note, isOverridden: false };
+        return { ...auto, note, privateNote, isOverridden: false };
       }
       return {
         ...auto,
@@ -2496,6 +2559,7 @@
         r1: ov.r1 !== undefined ? ov.r1 : auto.r1,
         r2: ov.r2 !== undefined ? ov.r2 : auto.r2,
         note,
+        privateNote,
         isOverridden: true
       };
     }
@@ -2670,18 +2734,23 @@
           if (isOther) pillCls.push('other-month');
           if (hol && hol.type === 'full') pillCls.push('is-holiday');
           else if (hol && hol.type === 'half') pillCls.push('is-halfday');
+          else if (hol && hol.type === 'bridge') pillCls.push('is-bridge');
           if (isToday) pillCls.push('is-today');
 
           const tooltipParts = [];
           if (hol) tooltipParts.push(hol.name);
-          if (dObj.note) tooltipParts.push(`Not: ${dObj.note}`);
-          if (dObj.isOverridden) tooltipParts.push('Manuel vardiya düzenlemesi');
+          if (dObj.note) tooltipParts.push(`Ortak Not: ${dObj.note}`);
+          if (dObj.privateNote) tooltipParts.push(`Özel Not: ${dObj.privateNote}`);
           const tooltipAttr = tooltipParts.length ? `title="${escapeHtml(tooltipParts.join(' · '))}"` : '';
 
+          const holIcon = hol
+            ? (hol.type === 'full' ? '<span class="marker-hol">★</span>' : hol.type === 'half' ? '<span class="marker-half">◐</span>' : '<span class="marker-bridge">◇</span>')
+            : '';
+
           const markersHtml = [
-            hol ? (hol.type === 'full' ? '<span class="marker-hol">★</span>' : '<span class="marker-half">◐</span>') : '',
+            holIcon,
             dObj.note ? '<span class="marker-note"></span>' : '',
-            dObj.isOverridden ? '<span class="override-dot">✎</span>' : ''
+            dObj.privateNote ? '<span class="marker-private"></span>' : ''
           ].filter(Boolean).join('');
 
           stripHtml += `
@@ -2703,8 +2772,8 @@
         const monMonthShort = MONTHS_TR[monD.getUTCMonth()].slice(0, 3);
         const satHol = getOfficialHoliday(satIso);
         const sunHol = getOfficialHoliday(sunIso);
-        const satTip = [satHol?.name, satDay.note ? `Not: ${satDay.note}` : ''].filter(Boolean).join(' · ');
-        const sunTip = [sunHol?.name, sunDay.note ? `Not: ${sunDay.note}` : ''].filter(Boolean).join(' · ');
+        const satTip = [satHol?.name, satDay.note ? `Ortak Not: ${satDay.note}` : '', satDay.privateNote ? `Özel Not: ${satDay.privateNote}` : ''].filter(Boolean).join(' · ');
+        const sunTip = [sunHol?.name, sunDay.note ? `Ortak Not: ${sunDay.note}` : '', sunDay.privateNote ? `Özel Not: ${sunDay.privateNote}` : ''].filter(Boolean).join(' · ');
 
         html += `
           <div class="hybrid-week ${isCurrentWeek ? 'is-current-week' : ''}">
@@ -2747,6 +2816,7 @@
                   ${satD.getUTCDate()} ${satMonthShort} · Cmt
                   ${satHol ? (satHol.type === 'full' ? '<span class="marker-hol" style="margin-left:4px;">★</span>' : '<span class="marker-half" style="margin-left:4px;">◐</span>') : ''}
                   ${satDay.note ? '<span class="marker-note" style="margin-left:4px;"></span>' : ''}
+                  ${satDay.privateNote ? '<span class="marker-private" style="margin-left:4px;"></span>' : ''}
                 </span>
                 ${satIso === todayIso ? '<span class="today-pill">Bugün</span>' : (satDay.isOverridden ? '<span class="override-dot">✎</span>' : '')}
               </div>
@@ -2765,7 +2835,7 @@
               <span class="hybrid-sun-date">${sunD.getUTCDate()} ${sunMonthShort}</span>
               <span>Paz</span>
               ${sunIso === todayIso ? '<span class="today-pill">Bugün</span>' : '<span style="margin-top:2px;font-weight:600;">Tatil</span>'}
-              ${(sunHol || sunDay.note) ? `<span class="day-markers" style="margin:3px 0 0;">${sunHol ? (sunHol.type === 'full' ? '<span class="marker-hol">★</span>' : '<span class="marker-half">◐</span>') : ''}${sunDay.note ? '<span class="marker-note"></span>' : ''}</span>` : ''}
+              ${(sunHol || sunDay.note || sunDay.privateNote) ? `<span class="day-markers" style="margin:3px 0 0;">${sunHol ? (sunHol.type === 'full' ? '<span class="marker-hol">★</span>' : '<span class="marker-half">◐</span>') : ''}${sunDay.note ? '<span class="marker-note"></span>' : ''}${sunDay.privateNote ? '<span class="marker-private"></span>' : ''}</span>` : ''}
             </div>
           </div>
         `;
@@ -2874,8 +2944,10 @@
       const hol = getOfficialHoliday(iso);
       const holBanner = document.getElementById('dayHolidayBanner');
       if (hol) {
-        holBanner.className = `holiday-modal-banner visible ${hol.type === 'half' ? 'is-half' : ''}`;
-        holBanner.innerHTML = `<span>${hol.type === 'full' ? '★' : '◐'}</span><span>${escapeHtml(hol.name)}</span>`;
+        const cls = hol.type === 'half' ? 'is-half' : hol.type === 'bridge' ? 'is-bridge' : '';
+        const icon = hol.type === 'full' ? '★' : hol.type === 'half' ? '◐' : '◇';
+        holBanner.className = `holiday-modal-banner visible ${cls}`;
+        holBanner.innerHTML = `<span>${icon}</span><span>${escapeHtml(hol.name)}</span>`;
       } else {
         holBanner.className = 'holiday-modal-banner';
         holBanner.innerHTML = '';
@@ -2883,19 +2955,30 @@
 
       document.getElementById('dayModalTitle').textContent = `${d} ${MONTHS_TR[m - 1]} ${y} · ${DAYS_TR[day.dow]} (HFT ${day.weekNum})`;
       document.getElementById('editDayNote').value = day.note || '';
-      document.getElementById('btnDeleteNote').style.display = day.note ? 'inline-flex' : 'none';
+      document.getElementById('editPrivateNote').value = day.privateNote || '';
+      document.getElementById('btnDeleteNote').style.display = (day.note || day.privateNote) ? 'inline-flex' : 'none';
       openModal('dayModal');
     }
 
     function saveDayModal() {
       const iso = state.editingIso;
       if (!iso) return;
-      const note = document.getElementById('editDayNote').value.trim();
+      const pubNote = document.getElementById('editDayNote').value.trim();
+      const privNote = document.getElementById('editPrivateNote').value.trim();
 
-      if (note) state.notes[iso] = note;
+      const pubChanged = (pubNote !== (state.notes[iso] || ''));
+      if (pubNote) state.notes[iso] = pubNote;
       else delete state.notes[iso];
 
-      persistState(note ? 'Not kaydedildi' : 'Not temizlendi');
+      if (privNote) state.privateNotes[iso] = privNote;
+      else delete state.privateNotes[iso];
+      localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
+
+      if (pubChanged) {
+        persistState('Notlar kaydedildi');
+      } else {
+        showToast(privNote ? 'Özel not bu cihaza kaydedildi' : 'Özel not temizlendi');
+      }
       closeModal('dayModal');
       renderAll();
     }
@@ -2903,8 +2986,12 @@
     function deleteDayNote() {
       const iso = state.editingIso;
       if (!iso) return;
+      const hadPub = !!state.notes[iso];
       delete state.notes[iso];
-      persistState('Not silindi');
+      delete state.privateNotes[iso];
+      localStorage.setItem(PRIVATE_NOTES_KEY, JSON.stringify(state.privateNotes));
+      if (hadPub) persistState('Notlar temizlendi');
+      else showToast('Özel not silindi');
       closeModal('dayModal');
       renderAll();
     }
@@ -2942,10 +3029,15 @@
       const todayIso = getTodayIso();
       const fullCount = list.filter(x => x.type === 'full').length;
       const halfCount = list.filter(x => x.type === 'half').length;
+      const bridgeCount = list.filter(x => x.type === 'bridge').length;
 
       document.getElementById('holidaysModalTitle').textContent = `${year} Resmi & Dini Tatiller`;
       document.getElementById('holidaysYearLabel').textContent = year;
-      document.getElementById('holidaysYearSummary').textContent = `${fullCount} Tam Gün · ${halfCount} Yarım Gün (Arife)`;
+      document.getElementById('holidaysYearSummary').textContent = [
+        `${fullCount} Tam Gün`,
+        halfCount ? `${halfCount} Yarım Gün` : '',
+        bridgeCount ? `${bridgeCount} Birleştirme (Yıllık İzin)` : ''
+      ].filter(Boolean).join(' · ');
 
       const container = document.getElementById('holidaysListContainer');
       container.innerHTML = list.map(item => {
@@ -2960,14 +3052,17 @@
           shiftHint = `☾ Gece · ABC: ${eff.abcNight} | ${eff.rNightGroupLabel}: ${eff.r2}`;
         }
 
+        const pillCls = item.type === 'half' ? 'is-half' : item.type === 'bridge' ? 'is-bridge' : '';
+        const icon = item.type === 'full' ? '★' : item.type === 'half' ? '◐' : '◇';
+
         return `
           <div class="holiday-row ${isPast ? 'is-past' : ''}" data-jump-ym="${year}:${item.month}">
-            <div class="holiday-date-pill ${item.type === 'half' ? 'is-half' : ''}">
+            <div class="holiday-date-pill ${pillCls}">
               <div class="holiday-date-main">${item.day} ${MONTHS_TR[item.month].slice(0, 3)}</div>
               <div class="holiday-date-dow">${DAYS_TR[item.dow]}</div>
             </div>
             <div class="holiday-info">
-              <div class="holiday-name">${item.type === 'full' ? '★' : '◐'} ${escapeHtml(item.name)}</div>
+              <div class="holiday-name">${icon} ${escapeHtml(item.name)}</div>
               <div class="holiday-meta">${escapeHtml(shiftHint)}</div>
             </div>
           </div>
@@ -3354,6 +3449,11 @@
 
     function loadLocalState() {
       try {
+        const privRaw = localStorage.getItem(PRIVATE_NOTES_KEY);
+        if (privRaw) {
+          const privParsed = JSON.parse(privRaw);
+          if (privParsed && typeof privParsed === 'object') state.privateNotes = privParsed;
+        }
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
