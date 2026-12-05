@@ -2230,7 +2230,7 @@
       anchorMonday: '2026-01-26',
       abcTeams: [
         { id: 'A', label: 'A Ekibi', members: ['NEJLA YILDIZ', 'ZAFER UYAR'] },
-        { id: 'B', label: 'B Ekibi', members: ['ORHAN KALINTAŞ', 'NUMA DİL'] },
+        { id: 'B', label: 'B Ekibi', members: ['ORHAN KALINTAŞ', 'NUMAN DİL'] },
         { id: 'C', label: 'C Ekibi', members: ['SELİN DEMİRCİ', 'MUHAMMET CİHAT ÖZDEMİR'] }
       ],
       rSubgroups: [
@@ -3358,6 +3358,15 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         applyRemoteState(parsed);
+        // Eski 'NUMA DİL' yazımını otomatik düzelt
+        let fixed = false;
+        state.config.abcTeams.forEach(t => {
+          t.members = t.members.map(m => {
+            if (m === 'NUMA DİL') { fixed = true; return 'NUMAN DİL'; }
+            return m;
+          });
+        });
+        if (fixed) localStorage.setItem(STORAGE_KEY, JSON.stringify(getPayload()));
       } catch (e) {
         console.warn('Local state load failed:', e);
       }
