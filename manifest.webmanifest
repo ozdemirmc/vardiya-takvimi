@@ -1,7 +1,7 @@
 {
-  "name": "Vardiya Takvimi — ABC & R1/R2",
-  "short_name": "Vardiya",
-  "description": "Paket Basım (ABC) ve Kontrol Takip (R1/R2) ortak vardiya takvimi",
+  "name": "Vardiya Takvimi",
+  "short_name": "Vardiya Takvimi",
+  "description": "Vardiya Takvimi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
