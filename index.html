@@ -2018,33 +2018,38 @@
     }
 
     .pub-note-card {
-      padding: 8px 10px;
+      padding: 8px 11px;
       border-radius: 9px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-left: 3px solid var(--tt-soft-violet);
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pub-note-author {
-      display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--tt-soft-violet);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 2px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .pub-note-text {
-      font-size: 0.84rem;
+    .pub-note-line {
+      font-size: 0.85rem;
       color: var(--text-primary);
+      line-height: 1.45;
       word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pub-note-mention {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(132, 108, 245, 0.14);
+      color: var(--tt-soft-violet);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      vertical-align: middle;
     }
 
     .notes-bulk-bar {
@@ -2473,7 +2478,7 @@
 
   <!-- Day Detail & Note Modal -->
   <div class="modal-backdrop" id="dayModal">
-    <div class="modal" style="max-width:480px;">
+    <div class="modal" style="max-width:640px;">
       <div class="modal-head">
         <h3 id="dayModalTitle">GÜN DETAYI</h3>
         <button class="modal-close" type="button" data-close="dayModal">&times;</button>
@@ -3553,9 +3558,8 @@
         <div class="form-label" style="margin-bottom:2px;">🌐 Bu Gündeki Ortak Notlar (${entries.length})</div>
         ${entries.map((e, idx) => `
           <div class="pub-note-card">
-            <div style="min-width:0;flex:1;">
-              <div class="pub-note-author">👤 ${escapeHtml(e.author)}</div>
-              <div class="pub-note-text">${escapeHtml(e.text)}</div>
+            <div class="pub-note-line">
+              <span>${escapeHtml(e.text)}</span><span class="pub-note-mention">@${escapeHtml(e.author)}</span>
             </div>
             ${state.isAdmin ? `<button type="button" class="icon-mini-btn del" title="Bu ortak notu sil (Admin)" data-del-pub-idx="${idx}">&times;</button>` : ''}
           </div>
@@ -3768,9 +3772,8 @@
         const bodyHtml = isPrivate
           ? `<div class="notes-row-text">${escapeHtml(item.text)}</div>`
           : parsePublicNoteEntries(item.text).map(e => `
-              <div style="margin-top:4px;">
-                <span class="pub-note-author">👤 ${escapeHtml(e.author)}</span>
-                <div class="notes-row-text" style="margin-top:0;">${escapeHtml(e.text)}</div>
+              <div class="pub-note-line" style="margin-top:3px;">
+                <span>${escapeHtml(e.text)}</span><span class="pub-note-mention">@${escapeHtml(e.author)}</span>
               </div>
             `).join('');
         return `
