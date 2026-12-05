@@ -2401,6 +2401,7 @@
     const PRIVATE_NOTES_KEY = 'tt_vardiya_private_notes_v1';
     const THEME_KEY = 'tt_vardiya_theme_v2';
     const GAS_URL_KEY = 'tt_vardiya_gas_url_v2';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxCVdqf4GYIv6hZAKPrR_a-UiLGtLBoHgV74KEXvHHWE6fvvys3UgzAjwyyn5HW9-wM-A/exec';
 
     /* =====================================================================
        3. STATE & STORAGE
@@ -2418,7 +2419,7 @@
       directorySearch: '',
       editingIso: null,
       isGasNative: typeof google !== 'undefined' && !!(google.script && google.script.run),
-      gasUrl: localStorage.getItem(GAS_URL_KEY) || ''
+      gasUrl: localStorage.getItem(GAS_URL_KEY) || DEFAULT_GAS_URL
     };
 
     let ttWave = null;
@@ -3539,8 +3540,8 @@
         urlGroup.style.display = 'none';
       } else if (state.gasUrl) {
         dot.classList.remove('local');
-        label.textContent = 'Bulut URL Aktif';
-        desc.innerHTML = '<strong>Harici Bağlantı Aktif:</strong> Uygulama yerel tarayıcıda çalışıyor ve girdiğiniz Google Apps Script URL\'si ile eşitleniyor.';
+        label.textContent = 'Ortak Bulut';
+        desc.innerHTML = '<strong>Ortak Bulut Aktif (Google E-Tablo):</strong> Ekip değişiklikleri ve <b>Herkese Açık Notlar</b> tüm ekiple canlı olarak paylaşılır. <b>Özel Notlar</b> ise yalnızca bu cihazda kalır.';
         urlGroup.style.display = 'flex';
       } else {
         dot.classList.add('local');
